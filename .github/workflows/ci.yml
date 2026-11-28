@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt && pip install -e . --no-deps
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest -q
+      - name: README results match the committed result files
+        run: python -m bench.readme --check
+
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The copied cooling-surrogate files are byte for byte those of the recorded commit
+        run: |
+          commit=$(python -c "import json; print(json.load(open('src/cooling_surrogate/UPSTREAM.json'))['commit'])")
+          git clone --quiet https://github.com/zuhalsicim/cooling-surrogate.git upstream
+          git -C upstream checkout --quiet "$commit"
+          for f in $(python -c "import json; print(' '.join(json.load(open('src/cooling_surrogate/UPSTREAM.json'))['files_sha256']))"); do
+            if [ "$f" = LICENSE ]; then src=upstream/LICENSE; else src=upstream/cooling_surrogate/$f; fi
+            cmp "$src" "src/cooling_surrogate/$f"
+            echo "same: $f"
+          done
+
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt && pip install -e . --no-deps
+      - name: The whole measurement at small sizes, over stdio
+        run: python -m bench.run_all --quick --out quick-results
+      - name: Render the README from these results (not committed)
+        run: python -m bench.readme --results quick-results && sed -n '/results:begin/,/results:end/p' README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quick-results
+          path: quick-results/
