@@ -1,0 +1,7 @@
+# The MCP server and the cooling-surrogate code it calls (vendored in src/cooling_surrogate).
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==2.5.5
+scipy==1.18.1
+torch==2.15.0+cpu
+pydantic==2.14.4
+mcp==2.3.0

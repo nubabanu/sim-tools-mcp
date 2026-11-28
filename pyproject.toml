@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim-tools-mcp"
+version = "1.0.0"
+description = "MCP tools that let an AI agent run and query a verified cooling simulation and its surrogate safely."
+requires-python = ">=3.12"
+license = "MIT"
+
+[project.scripts]
+sim-tools-mcp = "sim_tools_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sim_tools_mcp = ["model_v1/*.json", "model_v1/model/*"]
+cooling_surrogate = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+    "ignore::DeprecationWarning:fastapi.*",
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["src/cooling_surrogate"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/readme.py" = ["E501"]  # sentences of the README
