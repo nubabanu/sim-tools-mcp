@@ -1,0 +1,12 @@
+{
+  "registered_model": "cooling-surrogate",
+  "model_version": "1",
+  "alias": "production",
+  "name": "mlp-256x3",
+  "quantized": false,
+  "dataset_version": "ds-b17ba686b995",
+  "dataset_content_sha256": "b17ba686b9954847d458db183836f777c2e833c6ee4bd1e98362c36c29a469e0",
+  "weights_sha256": "af187ffb2d388248026fa31ea5c644c201cb6cbdbd6597cfa6ca08ba0dfce1db",
+  "gate_decision": "promote",
+  "gate_dataset_version": "ds-b17ba686b995"
+}
