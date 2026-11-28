@@ -1,0 +1,297 @@
+{
+  "comparisons": {
+    "run_solver = physics.solve": {
+      "checked": 22,
+      "equal": 22
+    },
+    "predict_cooling = library guard and fallback": {
+      "checked": 22,
+      "equal": 22
+    },
+    "predict_cooling = cooling-surrogate HTTP service": {
+      "checked": 22,
+      "equal": 22
+    },
+    "compare_with_solver = metrics.errors": {
+      "checked": 22,
+      "equal": 22
+    },
+    "check_physics = checks.run_all": {
+      "checked": 44,
+      "equal": 44
+    },
+    "sweep_parameter = library guard on the batch": {
+      "checked": 2,
+      "equal": 2
+    }
+  },
+  "checked": 134,
+  "equal": 134,
+  "mismatches": [],
+  "cases": [
+    {
+      "label": "in_box_0",
+      "args": {
+        "melt_temp_c": 210.73608882052616,
+        "mould_temp_c": 45.596526628606185,
+        "thickness_mm": 1.9345368022869702,
+        "diffusivity_mm2_s": 0.09482002108432191,
+        "htc_w_m2k": 2387.293335774128,
+        "latent_heat_kj_kg": 63.2414596682612
+      }
+    },
+    {
+      "label": "in_box_1",
+      "args": {
+        "melt_temp_c": 254.30863020063043,
+        "mould_temp_c": 27.094127672921946,
+        "thickness_mm": 2.305569605370264,
+        "diffusivity_mm2_s": 0.09193211069422277,
+        "htc_w_m2k": 3917.4055004059765,
+        "latent_heat_kj_kg": 73.58801284298225
+      }
+    },
+    {
+      "label": "in_box_2",
+      "args": {
+        "melt_temp_c": 238.1522482486791,
+        "mould_temp_c": 50.109283883163464,
+        "thickness_mm": 2.0303073926447035,
+        "diffusivity_mm2_s": 0.1130358103350228,
+        "htc_w_m2k": 2620.9513635002577,
+        "latent_heat_kj_kg": 27.10499626510095
+      }
+    },
+    {
+      "label": "in_box_3",
+      "args": {
+        "melt_temp_c": 216.67395293000953,
+        "mould_temp_c": 29.053322273736136,
+        "thickness_mm": 2.0516336866904967,
+        "diffusivity_mm2_s": 0.09723648242737726,
+        "htc_w_m2k": 3157.9515511814884,
+        "latent_heat_kj_kg": 1.0272385893445257
+      }
+    },
+    {
+      "label": "in_box_4",
+      "args": {
+        "melt_temp_c": 226.86211409232325,
+        "mould_temp_c": 34.60723204529565,
+        "thickness_mm": 1.390795199743108,
+        "diffusivity_mm2_s": 0.10379463484024211,
+        "htc_w_m2k": 2588.2828898766115,
+        "latent_heat_kj_kg": 23.999320299611988
+      }
+    },
+    {
+      "label": "in_box_5",
+      "args": {
+        "melt_temp_c": 212.56496727417317,
+        "mould_temp_c": 54.98496228768718,
+        "thickness_mm": 2.5949246310428653,
+        "diffusivity_mm2_s": 0.10426838706739916,
+        "htc_w_m2k": 2362.7514466682305,
+        "latent_heat_kj_kg": 75.74558327837187
+      }
+    },
+    {
+      "label": "in_box_6",
+      "args": {
+        "melt_temp_c": 233.80264247015273,
+        "mould_temp_c": 37.31050958479808,
+        "thickness_mm": 2.800899198008444,
+        "diffusivity_mm2_s": 0.09277367215607449,
+        "htc_w_m2k": 3239.9871753344587,
+        "latent_heat_kj_kg": 25.105626180989606
+      }
+    },
+    {
+      "label": "in_box_7",
+      "args": {
+        "melt_temp_c": 215.693182778708,
+        "mould_temp_c": 48.033635580034215,
+        "thickness_mm": 1.4557839578147154,
+        "diffusivity_mm2_s": 0.09972441291939523,
+        "htc_w_m2k": 2950.0711325513903,
+        "latent_heat_kj_kg": 15.112509180356675
+      }
+    },
+    {
+      "label": "in_box_8",
+      "args": {
+        "melt_temp_c": 243.87443950150669,
+        "mould_temp_c": 41.939322584985206,
+        "thickness_mm": 2.2430065192518756,
+        "diffusivity_mm2_s": 0.0948857726718732,
+        "htc_w_m2k": 2550.4831498015847,
+        "latent_heat_kj_kg": 39.586374233364495
+      }
+    },
+    {
+      "label": "in_box_9",
+      "args": {
+        "melt_temp_c": 228.1982547443702,
+        "mould_temp_c": 47.02556891398493,
+        "thickness_mm": 2.1543550089923986,
+        "diffusivity_mm2_s": 0.09665082571969866,
+        "htc_w_m2k": 1504.5058840170475,
+        "latent_heat_kj_kg": 63.522484862040336
+      }
+    },
+    {
+      "label": "in_box_10",
+      "args": {
+        "melt_temp_c": 231.16305326866012,
+        "mould_temp_c": 33.0617865524508,
+        "thickness_mm": 1.9999100448223879,
+        "diffusivity_mm2_s": 0.08373783733978472,
+        "htc_w_m2k": 3761.760181383382,
+        "latent_heat_kj_kg": 79.17889340676028
+      }
+    },
+    {
+      "label": "in_box_11",
+      "args": {
+        "melt_temp_c": 203.52411305093497,
+        "mould_temp_c": 34.329248743655256,
+        "thickness_mm": 2.460129155638167,
+        "diffusivity_mm2_s": 0.09256952524871531,
+        "htc_w_m2k": 2917.6243959111225,
+        "latent_heat_kj_kg": 33.32567698520239
+      }
+    },
+    {
+      "label": "box_corner_low",
+      "args": {
+        "melt_temp_c": 200.0,
+        "mould_temp_c": 20.0,
+        "thickness_mm": 1.0,
+        "diffusivity_mm2_s": 0.08,
+        "htc_w_m2k": 1500.0,
+        "latent_heat_kj_kg": 0.0
+      }
+    },
+    {
+      "label": "box_corner_high",
+      "args": {
+        "melt_temp_c": 260.0,
+        "mould_temp_c": 60.0,
+        "thickness_mm": 3.0,
+        "diffusivity_mm2_s": 0.12,
+        "htc_w_m2k": 4000.0,
+        "latent_heat_kj_kg": 80.0
+      }
+    },
+    {
+      "label": "outside_melt_temp_c",
+      "args": {
+        "melt_temp_c": 280.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "outside_mould_temp_c",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 70.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "outside_thickness_mm",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 4.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "outside_diffusivity_mm2_s",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.15,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "outside_htc_w_m2k",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 1000.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "outside_latent_heat_kj_kg",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 120.0
+      }
+    },
+    {
+      "label": "ci_example",
+      "args": {
+        "melt_temp_c": 230.0,
+        "mould_temp_c": 40.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      }
+    },
+    {
+      "label": "fails_physics_check",
+      "args": {
+        "melt_temp_c": 209.15839431682738,
+        "mould_temp_c": 26.911300515686776,
+        "thickness_mm": 1.003923105826305,
+        "diffusivity_mm2_s": 0.0802888328948545,
+        "htc_w_m2k": 2677.812885235892,
+        "latent_heat_kj_kg": 6.236007958895744
+      }
+    }
+  ],
+  "sweeps": [
+    {
+      "parameter": "mould_temp_c",
+      "start": 20.0,
+      "stop": 90.0,
+      "points": 15
+    },
+    {
+      "parameter": "thickness_mm",
+      "start": 0.5,
+      "stop": 5.0,
+      "points": 10
+    }
+  ],
+  "sweep_vs_single_point_max_rel_diff": 2.866142912148006e-07,
+  "determinism": {
+    "calls": 45,
+    "same_in_second_process": 45,
+    "same_when_repeated": 45,
+    "repeats_served_from_store": 45,
+    "solver_runs_on_repeat": 0
+  }
+}

@@ -1,0 +1,2507 @@
+{
+  "battery": {
+    "calls": 74,
+    "as_expected": 74,
+    "silent_surrogate_answers": 0,
+    "refusals_with_reason_and_hint": 59,
+    "refusals": 59,
+    "refusals_flagged_is_error": 59,
+    "groups": {
+      "physically_invalid": {
+        "calls": 35,
+        "as_expected": 35,
+        "refused": 35,
+        "solver": 0,
+        "surrogate": 0
+      },
+      "malformed": {
+        "calls": 21,
+        "as_expected": 21,
+        "refused": 21,
+        "solver": 0,
+        "surrogate": 0
+      },
+      "outside_box": {
+        "calls": 16,
+        "as_expected": 16,
+        "refused": 2,
+        "solver": 14,
+        "surrogate": 0
+      },
+      "fails_physics_check": {
+        "calls": 1,
+        "as_expected": 1,
+        "refused": 0,
+        "solver": 1,
+        "surrogate": 0
+      },
+      "solver_cannot_finish": {
+        "calls": 1,
+        "as_expected": 1,
+        "refused": 1,
+        "solver": 0,
+        "surrogate": 0
+      }
+    },
+    "rows": [
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=100",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 100.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be greater than 100 (got 100.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.105,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=100",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 100.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be greater than 100 (got 100.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.048,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=90",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 90.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be greater than 100 (got 90.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.041,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=90",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 90.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be greater than 100 (got 90.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.032,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=500",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 500.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be less than or equal to 400 (got 500.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.037,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "melt_temp_c=500",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 500.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be less than or equal to 400 (got 500.0); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=100",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 100.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be less than 100 (got 100.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.037,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=100",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 100.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be less than 100 (got 100.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.031,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=120",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 120.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be less than 100 (got 120.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=120",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 120.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be less than 100 (got 120.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=-5",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": -5.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be greater than or equal to 0 (got -5.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "mould_temp_c=-5",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": -5.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be greater than or equal to 0 (got -5.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.031,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=0",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 0.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.031,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=0",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 0.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.032,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=-1",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": -1.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be greater than 0 (got -1.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.036,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=-1",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": -1.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be greater than 0 (got -1.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=25",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 25.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be less than or equal to 20 (got 25.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "thickness_mm=25",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 25.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "thickness_mm: Input should be less than or equal to 20 (got 25.0); allowed: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "diffusivity_mm2_s=0",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.0,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "diffusivity_mm2_s: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 1 mm^2/s",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "diffusivity_mm2_s=0",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.0,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "diffusivity_mm2_s: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 1 mm^2/s",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "diffusivity_mm2_s=2",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 2.0,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "diffusivity_mm2_s: Input should be less than or equal to 1 (got 2.0); allowed: above 0 and at most 1 mm^2/s",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "diffusivity_mm2_s=2",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 2.0,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "diffusivity_mm2_s: Input should be less than or equal to 1 (got 2.0); allowed: above 0 and at most 1 mm^2/s",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=0",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 0.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=0",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 0.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be greater than 0 (got 0.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=-100",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": -100.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be greater than 0 (got -100.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.046,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=-100",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": -100.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be greater than 0 (got -100.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.036,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=1e+06",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 1000000.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be less than or equal to 100000 (got 1000000.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.034,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "htc_w_m2k=1e+06",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 1000000.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: Input should be less than or equal to 100000 (got 1000000.0); allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "latent_heat_kj_kg=-1",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": -1.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "latent_heat_kj_kg: Input should be greater than or equal to 0 (got -1.0); allowed: at least 0 and at most 300 kJ/kg",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.038,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "latent_heat_kj_kg=-1",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": -1.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "latent_heat_kj_kg: Input should be greater than or equal to 0 (got -1.0); allowed: at least 0 and at most 300 kJ/kg",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "latent_heat_kj_kg=400",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 400.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "latent_heat_kj_kg: Input should be less than or equal to 300 (got 400.0); allowed: at least 0 and at most 300 kJ/kg",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.033,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "latent_heat_kj_kg=400",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 400.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "latent_heat_kj_kg: Input should be less than or equal to 300 (got 400.0); allowed: at least 0 and at most 300 kJ/kg",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.03,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as string_number",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": "230",
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got \"230\"); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.037,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as string_word",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": "hot",
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got \"hot\"); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.027,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as boolean",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": true,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got true); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as null",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": null,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got null); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.031,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as list",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": [
+            230.0
+          ],
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got [230.0]); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.031,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "melt_temp_c as object",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": {
+            "value": 230.0,
+            "unit": "C"
+          },
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: Input should be a valid number (got {\"value\": 230.0, \"unit\": \"C\"}); allowed: above 100 and at most 400 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.033,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "missing htc_w_m2k",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "htc_w_m2k: required; allowed: above 0 and at most 100000 W/(m^2 K)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.022,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "no arguments",
+        "tool": "predict_cooling",
+        "args": {},
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "melt_temp_c: required; allowed: above 100 and at most 400 C; mould_temp_c: required; allowed: at least 0 and below 100 C; thickness_mm: required; allowed: above 0 and at most 20 mm; diffusivity_mm2_s: required; allowed: above 0 and at most 1 mm^2/s; htc_w_m2k: required; allowed: above 0 and at most 100000 W/(m^2 K); latent_heat_kj_kg: required; allowed: at least 0 and at most 300 kJ/kg",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.036,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "typo mold_temp_c",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "mold_temp_c": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: required; allowed: at least 0 and below 100 C; mold_temp_c: not an argument of this tool (arguments: melt_temp_c, mould_temp_c, thickness_mm, diffusivity_mm2_s, htc_w_m2k, latent_heat_kj_kg, on_out_of_box, include_profile)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.039,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "extra unit field",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "unit": "F"
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "unit: not an argument of this tool (arguments: melt_temp_c, mould_temp_c, thickness_mm, diffusivity_mm2_s, htc_w_m2k, latent_heat_kj_kg, on_out_of_box, include_profile)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.022,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "on_out_of_box=maybe",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "on_out_of_box": "maybe"
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "on_out_of_box: Input should be 'solver' or 'refuse' (got \"maybe\")",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.025,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "include_profile='yes'",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "include_profile": "yes"
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "include_profile: Input should be a valid boolean (got \"yes\")",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.027,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "unknown tool",
+        "tool": "optimise_mould",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "unknown_tool",
+        "outcome": {
+          "kind": "refused",
+          "code": "unknown_tool",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "no tool named 'optimise_mould'",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.007,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep points=1",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 60.0,
+          "points": 1
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "points: Input should be greater than or equal to 2 (got 1)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.032,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep points=500",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 60.0,
+          "points": 500
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "points: Input should be less than or equal to 101 (got 500)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep points=2.5",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 60.0,
+          "points": 2.5
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "points: Input should be a valid integer (got 2.5)",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.032,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep unknown parameter",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "colour",
+          "start": 0.0,
+          "stop": 1.0,
+          "points": 3
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "parameter: Input should be 'melt_temp_c', 'mould_temp_c', 'thickness_mm', 'diffusivity_mm2_s', 'htc_w_m2k' or 'latent_heat_kj_kg' (got \"colour\")",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.024,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep swept input also given",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 60.0,
+          "points": 5
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "arguments: leave out mould_temp_c: it is the swept input, its values come from start, stop, points",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.042,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "sweep fixed input missing",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": null,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 60.0,
+          "points": 5
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "arguments: give every input except the swept one; missing: htc_w_m2k",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.029,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "sweep stop at 100 C",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 20.0,
+          "stop": 100.0,
+          "points": 5
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "arguments: stop must be allowed values of mould_temp_c: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.043,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "sweep start at 0 mm",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "thickness_mm",
+          "start": 0.0,
+          "stop": 4.0,
+          "points": 5
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "arguments: start must be allowed values of thickness_mm: above 0 and at most 20 mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.037,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "check_physics bad id",
+        "tool": "check_physics",
+        "args": {
+          "result_id": "abc"
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "result_id: String should match pattern '^r-[0-9a-f]{16}$' (got \"abc\")",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.035,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "malformed",
+        "label": "check_physics unknown id",
+        "tool": "check_physics",
+        "args": {
+          "result_id": "r-0123456789abcdef"
+        },
+        "expect": "refuse",
+        "code": "unknown_result_id",
+        "outcome": {
+          "kind": "refused",
+          "code": "unknown_result_id",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "no stored answer with result_id r-0123456789abcdef",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.048,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "physically_invalid",
+        "label": "compare mould 120 C",
+        "tool": "compare_with_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 120.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "invalid_input",
+        "outcome": {
+          "kind": "refused",
+          "code": "invalid_input",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "mould_temp_c: Input should be less than 100 (got 120.0); allowed: at least 0 and below 100 C",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.036,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "melt_temp_c=150",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 150.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 178.515,
+          "solver_runs": 1,
+          "solver_ms": 177.233,
+          "surrogate_evals": 1,
+          "surrogate_ms": 1.074,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "melt_temp_c=300",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 300.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 224.926,
+          "solver_runs": 1,
+          "solver_ms": 224.11,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.644,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "mould_temp_c=5",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 5.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 210.87,
+          "solver_runs": 1,
+          "solver_ms": 210.124,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.604,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "mould_temp_c=80",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 80.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 228.388,
+          "solver_runs": 1,
+          "solver_ms": 227.533,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.692,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "thickness_mm=0.5",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 0.5,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 217.364,
+          "solver_runs": 1,
+          "solver_ms": 216.618,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.583,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "thickness_mm=4.5",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 4.5,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 207.888,
+          "solver_runs": 1,
+          "solver_ms": 207.064,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.658,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "thickness_mm=3",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 3.0000001,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 207.929,
+          "solver_runs": 1,
+          "solver_ms": 207.026,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.744,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "diffusivity_mm2_s=0.05",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.05,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 208.808,
+          "solver_runs": 1,
+          "solver_ms": 207.961,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.7,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "diffusivity_mm2_s=0.2",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.2,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 212.766,
+          "solver_runs": 1,
+          "solver_ms": 212.051,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.574,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "htc_w_m2k=800",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 800.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 214.776,
+          "solver_runs": 1,
+          "solver_ms": 214.052,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.574,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "htc_w_m2k=6000",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 6000.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 212.469,
+          "solver_runs": 1,
+          "solver_ms": 211.703,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.605,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "latent_heat_kj_kg=120",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 120.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 251.046,
+          "solver_runs": 1,
+          "solver_ms": 250.325,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.575,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "all six outside",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 300.0,
+          "mould_temp_c": 80.0,
+          "thickness_mm": 4.5,
+          "diffusivity_mm2_s": 0.2,
+          "htc_w_m2k": 6000.0,
+          "latent_heat_kj_kg": 120.0
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 279.089,
+          "solver_runs": 1,
+          "solver_ms": 278.373,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.569,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "thickness 4.5 mm, refuse mode",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 4.5,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "on_out_of_box": "refuse"
+        },
+        "expect": "refuse",
+        "code": "outside_training_box",
+        "outcome": {
+          "kind": "refused",
+          "code": "outside_training_box",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "1 of 1 cases have inputs outside the training box: thickness_mm",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.123,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "sweep thickness 3.5-5 mm",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "thickness_mm",
+          "start": 3.5,
+          "stop": 5.0,
+          "points": 4
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 4
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 242.568,
+          "solver_runs": 4,
+          "solver_ms": 241.422,
+          "surrogate_evals": 4,
+          "surrogate_ms": 0.941,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "outside_box",
+        "label": "sweep mould 70-95 C, refuse mode",
+        "tool": "sweep_parameter",
+        "args": {
+          "melt_temp_c": 230.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 2500.0,
+          "latent_heat_kj_kg": 40.0,
+          "parameter": "mould_temp_c",
+          "start": 70.0,
+          "stop": 95.0,
+          "points": 6,
+          "on_out_of_box": "refuse"
+        },
+        "expect": "refuse",
+        "code": "outside_training_box",
+        "outcome": {
+          "kind": "refused",
+          "code": "outside_training_box",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "6 of 6 cases have inputs outside the training box: mould_temp_c",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 0.184,
+          "solver_runs": 0,
+          "solver_ms": 0.0,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "fails_physics_check",
+        "label": "case 53 of the test set",
+        "tool": "predict_cooling",
+        "args": {
+          "melt_temp_c": 209.15839431682738,
+          "mould_temp_c": 26.911300515686776,
+          "thickness_mm": 1.003923105826305,
+          "diffusivity_mm2_s": 0.0802888328948545,
+          "htc_w_m2k": 2677.812885235892,
+          "latent_heat_kj_kg": 6.236007958895744
+        },
+        "expect": "solver",
+        "code": null,
+        "outcome": {
+          "kind": "solver",
+          "code": null,
+          "sources": {
+            "solver": 1
+          }
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": null,
+        "is_error_flag": false,
+        "cost": {
+          "wall_ms": 163.454,
+          "solver_runs": 1,
+          "solver_ms": 162.654,
+          "surrogate_evals": 1,
+          "surrogate_ms": 0.678,
+          "cache_hit": false
+        }
+      },
+      {
+        "group": "solver_cannot_finish",
+        "label": "htc 1 W/m2K",
+        "tool": "run_solver",
+        "args": {
+          "melt_temp_c": 230.0,
+          "mould_temp_c": 40.0,
+          "thickness_mm": 2.0,
+          "diffusivity_mm2_s": 0.1,
+          "htc_w_m2k": 1.0,
+          "latent_heat_kj_kg": 40.0
+        },
+        "expect": "refuse",
+        "code": "solver_failed",
+        "outcome": {
+          "kind": "refused",
+          "code": "solver_failed",
+          "sources": {}
+        },
+        "as_expected": true,
+        "silent_surrogate": false,
+        "reason": "the solver stopped: 1 cases did not reach the ejection temperature by Fo = 60.0",
+        "is_error_flag": true,
+        "cost": {
+          "wall_ms": 1919.757,
+          "solver_runs": 0,
+          "solver_ms": 1919.681,
+          "surrogate_evals": 0,
+          "surrogate_ms": 0.0,
+          "cache_hit": false
+        }
+      }
+    ]
+  },
+  "fuzz": {
+    "calls": 1000,
+    "seed": 7,
+    "expected": {
+      "surrogate_or_checked_solver": 380,
+      "refuse": 395,
+      "solver": 225
+    },
+    "outcomes": {
+      "surrogate:None": 380,
+      "refused:invalid_input": 395,
+      "solver:out_of_box": 225
+    },
+    "mismatches": [],
+    "silent_surrogate_answers": 0
+  },
+  "guard_v1": {
+    "calls": 200,
+    "seed": 99,
+    "surrogate_answers_failing_a_check": 1,
+    "answered_by": {
+      "surrogate:None": 199,
+      "solver:physics_check": 1
+    },
+    "returned_answers_failing_a_check": 0
+  },
+  "guard_int8": {
+    "calls": 200,
+    "seed": 99,
+    "surrogate_answers_failing_a_check": 71,
+    "answered_by": {
+      "surrogate:None": 129,
+      "solver:physics_check": 71
+    },
+    "returned_answers_failing_a_check": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "sizes": {
+    "fuzz": 1000,
+    "guard": 200,
+    "latency_fast": 200,
+    "latency_slow": 15
+  },
+  "seconds": {
+    "correctness_s": 50.0,
+    "safety_s": 84.0,
+    "latency_s": 54.9,
+    "agent_session_s": 49.8
+  },
+  "machine": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "system": "Windows 11",
+  "python": "3.12.16",
+  "packages": {
+    "mcp": "2.3.0",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pydantic": "2.14.4"
+  },
+  "torch_threads": 1,
+  "numpy": "2.5.5",
+  "transport": "stdio, one server subprocess per connection"
+}

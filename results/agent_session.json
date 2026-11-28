@@ -1,0 +1,1979 @@
+{
+  "questions": [
+    {
+      "question": "inside_box",
+      "text": "A 2 mm wall, melt 230 \u00b0C: what is the warmest mould temperature between 20 and 60 \u00b0C that keeps the cooling time at or below 8 s?",
+      "fixed_inputs": {
+        "melt_temp_c": 230.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      },
+      "target_s": 8.0,
+      "search_c": [
+        20.0,
+        60.0
+      ],
+      "resolution_c": 0.05,
+      "truth_c": 44.031670689582825,
+      "truth_method": "bisection on cooling_surrogate.physics.solve to 1e-6 K, no tools",
+      "truth_ms": 5416.4,
+      "runs": [
+        {
+          "plan": "sweep",
+          "answer_c": 44.0,
+          "physics_checks_passed": true,
+          "solver_at_answer_s": 7.997677497940163,
+          "solver_at_next_s": 8.001368565806688,
+          "adjustments": [
+            "stepped down"
+          ],
+          "session_ms": 474.7,
+          "tool_calls": 7,
+          "by_tool": {
+            "describe_model": 1,
+            "sweep_parameter": 2,
+            "check_physics": 1,
+            "run_solver": 3
+          },
+          "refusals": 0,
+          "solver_runs": 2,
+          "surrogate_evals": 62,
+          "server_ms": 436.724,
+          "client_ms": 474.52,
+          "response_chars": 9341,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.037,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.753,
+              "chars": 3236,
+              "sources": {}
+            },
+            {
+              "tool": "sweep_parameter",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "parameter": "mould_temp_c",
+                "start": 20.0,
+                "stop": 60.0,
+                "points": 41
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 2.412,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 41,
+                "surrogate_ms": 1.995,
+                "cache_hit": false
+              },
+              "client_ms": 10.254,
+              "chars": 2266,
+              "sources": {
+                "surrogate": 41
+              }
+            },
+            {
+              "tool": "sweep_parameter",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "parameter": "mould_temp_c",
+                "start": 44.0,
+                "stop": 45.0,
+                "points": 21
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 1.478,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 21,
+                "surrogate_ms": 1.163,
+                "cache_hit": false
+              },
+              "client_ms": 3.95,
+              "chars": 1412,
+              "sources": {
+                "surrogate": 21
+              }
+            },
+            {
+              "tool": "check_physics",
+              "args": {
+                "result_id": "r-56296fd238ea4773"
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.527,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.953,
+              "chars": 1154,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.05
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 218.958,
+                "solver_runs": 1,
+                "solver_ms": 218.853,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 226.865,
+              "chars": 427,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 213.231,
+                "solver_runs": 1,
+                "solver_ms": 213.134,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 215.762,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.05
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.081,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": true
+              },
+              "client_ms": 1.983,
+              "chars": 420,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.03167068958282471,
+          "within_resolution": true
+        },
+        {
+          "plan": "points",
+          "answer_c": 44.0234375,
+          "physics_checks_passed": true,
+          "solver_at_answer_s": 7.999396256649735,
+          "solver_at_next_s": 8.002301857227115,
+          "adjustments": [
+            "stepped down"
+          ],
+          "session_ms": 474.5,
+          "tool_calls": 17,
+          "by_tool": {
+            "describe_model": 1,
+            "predict_cooling": 12,
+            "check_physics": 1,
+            "run_solver": 3
+          },
+          "refusals": 0,
+          "solver_runs": 2,
+          "surrogate_evals": 12,
+          "server_ms": 424.744,
+          "client_ms": 474.26,
+          "response_chars": 12015,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.03,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.757,
+              "chars": 3235,
+              "sources": {}
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 20.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 1.265,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 1.097,
+                "cache_hit": false
+              },
+              "client_ms": 8.765,
+              "chars": 527,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 60.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.749,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.616,
+                "cache_hit": false
+              },
+              "client_ms": 2.375,
+              "chars": 526,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 40.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.561,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.466,
+                "cache_hit": false
+              },
+              "client_ms": 1.936,
+              "chars": 527,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 50.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.482,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.403,
+                "cache_hit": false
+              },
+              "client_ms": 1.818,
+              "chars": 527,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 45.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.637,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.524,
+                "cache_hit": false
+              },
+              "client_ms": 2.279,
+              "chars": 528,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 42.5
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.568,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.471,
+                "cache_hit": false
+              },
+              "client_ms": 2.119,
+              "chars": 528,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 43.75
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.519,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.435,
+                "cache_hit": false
+              },
+              "client_ms": 1.944,
+              "chars": 529,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.375
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.482,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.404,
+                "cache_hit": false
+              },
+              "client_ms": 1.773,
+              "chars": 528,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.655,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.56,
+                "cache_hit": false
+              },
+              "client_ms": 1.971,
+              "chars": 530,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.21875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.478,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.401,
+                "cache_hit": false
+              },
+              "client_ms": 1.731,
+              "chars": 531,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.140625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.469,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.392,
+                "cache_hit": false
+              },
+              "client_ms": 1.705,
+              "chars": 532,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.1015625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.474,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.396,
+                "cache_hit": false
+              },
+              "client_ms": 1.734,
+              "chars": 533,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "check_physics",
+              "args": {
+                "result_id": "r-d15d359c2375444a"
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.237,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.057,
+              "chars": 1153,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 210.311,
+                "solver_runs": 1,
+                "solver_ms": 210.244,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 218.173,
+              "chars": 428,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0234375
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 206.763,
+                "solver_runs": 1,
+                "solver_ms": 206.664,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 209.255,
+              "chars": 432,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.064,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": true
+              },
+              "client_ms": 1.868,
+              "chars": 421,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.008233189582824707,
+          "within_resolution": true
+        },
+        {
+          "plan": "solver",
+          "answer_c": 44.0234375,
+          "solver_brackets_the_target": true,
+          "session_ms": 2591.6,
+          "tool_calls": 13,
+          "by_tool": {
+            "describe_model": 1,
+            "run_solver": 12
+          },
+          "refusals": 0,
+          "solver_runs": 12,
+          "surrogate_evals": 0,
+          "server_ms": 2548.598,
+          "client_ms": 2591.424,
+          "response_chars": 8357,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.03,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.907,
+              "chars": 3235,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 20.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 216.808,
+                "solver_runs": 1,
+                "solver_ms": 216.708,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 225.477,
+              "chars": 425,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 60.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 216.007,
+                "solver_runs": 1,
+                "solver_ms": 215.905,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 218.82,
+              "chars": 424,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 40.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 208.557,
+                "solver_runs": 1,
+                "solver_ms": 208.467,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 210.921,
+              "chars": 423,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 50.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 213.543,
+                "solver_runs": 1,
+                "solver_ms": 213.455,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 215.783,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 45.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 210.715,
+                "solver_runs": 1,
+                "solver_ms": 210.628,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 213.206,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 42.5
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 208.488,
+                "solver_runs": 1,
+                "solver_ms": 208.404,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 210.697,
+              "chars": 425,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 43.75
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 208.178,
+                "solver_runs": 1,
+                "solver_ms": 208.091,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 210.526,
+              "chars": 425,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.375
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 212.073,
+                "solver_runs": 1,
+                "solver_ms": 211.98,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 214.694,
+              "chars": 427,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 214.496,
+                "solver_runs": 1,
+                "solver_ms": 214.389,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 216.924,
+              "chars": 428,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 43.90625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 214.878,
+                "solver_runs": 1,
+                "solver_ms": 214.789,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 217.182,
+              "chars": 429,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 43.984375
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 214.152,
+                "solver_runs": 1,
+                "solver_ms": 214.053,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 216.419,
+              "chars": 432,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 44.0234375
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 210.673,
+                "solver_runs": 1,
+                "solver_ms": 210.573,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 212.868,
+              "chars": 432,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.008233189582824707,
+          "within_resolution": true
+        }
+      ]
+    },
+    {
+      "question": "leaves_box",
+      "text": "The same part with a 12 s cycle budget: what is the warmest mould temperature between 20 and 95 \u00b0C that keeps the cooling time at or below 12 s? The surrogate was trained up to 60 \u00b0C only.",
+      "fixed_inputs": {
+        "melt_temp_c": 230.0,
+        "thickness_mm": 2.0,
+        "diffusivity_mm2_s": 0.1,
+        "htc_w_m2k": 2500.0,
+        "latent_heat_kj_kg": 40.0
+      },
+      "target_s": 12.0,
+      "search_c": [
+        20.0,
+        95.0
+      ],
+      "resolution_c": 0.05,
+      "truth_c": 76.15593660622835,
+      "truth_method": "bisection on cooling_surrogate.physics.solve to 1e-6 K, no tools",
+      "truth_ms": 6049.7,
+      "runs": [
+        {
+          "plan": "sweep",
+          "answer_c": 76.15,
+          "physics_checks_passed": true,
+          "solver_at_answer_s": 11.998726675043443,
+          "solver_at_next_s": 12.009566687997037,
+          "adjustments": [],
+          "session_ms": 1366.1,
+          "tool_calls": 6,
+          "by_tool": {
+            "describe_model": 1,
+            "sweep_parameter": 2,
+            "check_physics": 1,
+            "run_solver": 2
+          },
+          "refusals": 0,
+          "solver_runs": 58,
+          "surrogate_evals": 97,
+          "server_ms": 1328.16,
+          "client_ms": 1365.941,
+          "response_chars": 11557,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.036,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 8.001,
+              "chars": 3236,
+              "sources": {}
+            },
+            {
+              "tool": "sweep_parameter",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "parameter": "mould_temp_c",
+                "start": 20.0,
+                "stop": 95.0,
+                "points": 76
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 514.369,
+                "solver_runs": 35,
+                "solver_ms": 510.818,
+                "surrogate_evals": 76,
+                "surrogate_ms": 2.95,
+                "cache_hit": false
+              },
+              "client_ms": 522.821,
+              "chars": 4469,
+              "sources": {
+                "solver": 35,
+                "surrogate": 41
+              }
+            },
+            {
+              "tool": "sweep_parameter",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "parameter": "mould_temp_c",
+                "start": 76.0,
+                "stop": 77.0,
+                "points": 21
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 358.309,
+                "solver_runs": 21,
+                "solver_ms": 356.814,
+                "surrogate_evals": 21,
+                "surrogate_ms": 1.148,
+                "cache_hit": false
+              },
+              "client_ms": 361.083,
+              "chars": 1842,
+              "sources": {
+                "solver": 21
+              }
+            },
+            {
+              "tool": "check_physics",
+              "args": {
+                "result_id": "r-1c554852f85b85d1"
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.543,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 8.406,
+              "chars": 1156,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.15
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 225.834,
+                "solver_runs": 1,
+                "solver_ms": 225.726,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 233.97,
+              "chars": 428,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.2
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 229.069,
+                "solver_runs": 1,
+                "solver_ms": 228.964,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 231.66,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.005936606228345909,
+          "within_resolution": true
+        },
+        {
+          "plan": "points",
+          "answer_c": 76.14013671875,
+          "physics_checks_passed": true,
+          "solver_at_answer_s": 11.996611186993805,
+          "solver_at_next_s": 12.004520719472838,
+          "adjustments": [],
+          "session_ms": 3076.2,
+          "tool_calls": 17,
+          "by_tool": {
+            "describe_model": 1,
+            "predict_cooling": 13,
+            "check_physics": 1,
+            "run_solver": 2
+          },
+          "refusals": 0,
+          "solver_runs": 13,
+          "surrogate_evals": 13,
+          "server_ms": 3014.669,
+          "client_ms": 3075.879,
+          "response_chars": 12487,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.039,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 8.656,
+              "chars": 3236,
+              "sources": {}
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 20.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 1.293,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 1.103,
+                "cache_hit": false
+              },
+              "client_ms": 9.079,
+              "chars": 527,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 95.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 264.051,
+                "solver_runs": 1,
+                "solver_ms": 263.243,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.615,
+                "cache_hit": false
+              },
+              "client_ms": 266.402,
+              "chars": 587,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 57.5
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.756,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.618,
+                "cache_hit": false
+              },
+              "client_ms": 2.585,
+              "chars": 528,
+              "sources": {
+                "surrogate": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.25
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 238.514,
+                "solver_runs": 1,
+                "solver_ms": 237.849,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.522,
+                "cache_hit": false
+              },
+              "client_ms": 240.771,
+              "chars": 554,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 66.875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 225.221,
+                "solver_runs": 1,
+                "solver_ms": 224.43,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.626,
+                "cache_hit": false
+              },
+              "client_ms": 227.496,
+              "chars": 555,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 71.5625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 227.352,
+                "solver_runs": 1,
+                "solver_ms": 226.448,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.729,
+                "cache_hit": false
+              },
+              "client_ms": 229.694,
+              "chars": 556,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 73.90625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 225.966,
+                "solver_runs": 1,
+                "solver_ms": 225.234,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.583,
+                "cache_hit": false
+              },
+              "client_ms": 228.192,
+              "chars": 557,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.078125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 223.525,
+                "solver_runs": 1,
+                "solver_ms": 222.646,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.706,
+                "cache_hit": false
+              },
+              "client_ms": 225.758,
+              "chars": 558,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.6640625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 227.986,
+                "solver_runs": 1,
+                "solver_ms": 227.158,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.649,
+                "cache_hit": false
+              },
+              "client_ms": 230.405,
+              "chars": 559,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.95703125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 230.714,
+                "solver_runs": 1,
+                "solver_ms": 229.914,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.617,
+                "cache_hit": false
+              },
+              "client_ms": 233.158,
+              "chars": 560,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.103515625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 237.788,
+                "solver_runs": 1,
+                "solver_ms": 236.941,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.67,
+                "cache_hit": false
+              },
+              "client_ms": 240.058,
+              "chars": 560,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.1767578125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 227.546,
+                "solver_runs": 1,
+                "solver_ms": 226.723,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.651,
+                "cache_hit": false
+              },
+              "client_ms": 229.838,
+              "chars": 562,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "predict_cooling",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.14013671875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 227.097,
+                "solver_runs": 1,
+                "solver_ms": 226.23,
+                "surrogate_evals": 1,
+                "surrogate_ms": 0.7,
+                "cache_hit": false
+              },
+              "client_ms": 229.431,
+              "chars": 561,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "check_physics",
+              "args": {
+                "result_id": "r-bc8774cbd315bf70"
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.279,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 7.668,
+              "chars": 1155,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.14013671875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 231.847,
+                "solver_runs": 1,
+                "solver_ms": 231.749,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 239.781,
+              "chars": 437,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.1767578125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 224.695,
+                "solver_runs": 1,
+                "solver_ms": 224.609,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 226.907,
+              "chars": 435,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.015799887478351593,
+          "within_resolution": true
+        },
+        {
+          "plan": "solver",
+          "answer_c": 76.14013671875,
+          "solver_brackets_the_target": true,
+          "session_ms": 3009.3,
+          "tool_calls": 14,
+          "by_tool": {
+            "describe_model": 1,
+            "run_solver": 13
+          },
+          "refusals": 0,
+          "solver_runs": 13,
+          "surrogate_evals": 0,
+          "server_ms": 2965.388,
+          "client_ms": 3009.132,
+          "response_chars": 8830,
+          "log": [
+            {
+              "tool": "describe_model",
+              "args": {},
+              "ok": true,
+              "cost": {
+                "wall_ms": 0.079,
+                "solver_runs": 0,
+                "solver_ms": 0.0,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 8.024,
+              "chars": 3236,
+              "sources": {}
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 20.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 214.715,
+                "solver_runs": 1,
+                "solver_ms": 214.607,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 222.439,
+              "chars": 425,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 95.0
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 265.386,
+                "solver_runs": 1,
+                "solver_ms": 265.297,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 267.915,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 57.5
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 215.849,
+                "solver_runs": 1,
+                "solver_ms": 215.759,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 218.206,
+              "chars": 426,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.25
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 231.415,
+                "solver_runs": 1,
+                "solver_ms": 231.323,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 233.795,
+              "chars": 427,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 66.875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 219.623,
+                "solver_runs": 1,
+                "solver_ms": 219.523,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 222.047,
+              "chars": 429,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 71.5625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 220.117,
+                "solver_runs": 1,
+                "solver_ms": 220.036,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 222.267,
+              "chars": 429,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 73.90625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 220.097,
+                "solver_runs": 1,
+                "solver_ms": 220.015,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 222.428,
+              "chars": 430,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.078125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 226.161,
+                "solver_runs": 1,
+                "solver_ms": 226.073,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 228.481,
+              "chars": 431,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.6640625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 231.031,
+                "solver_runs": 1,
+                "solver_ms": 230.929,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 233.282,
+              "chars": 432,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 75.95703125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 227.382,
+                "solver_runs": 1,
+                "solver_ms": 227.287,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 229.762,
+              "chars": 433,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.103515625
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 232.363,
+                "solver_runs": 1,
+                "solver_ms": 232.275,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 234.683,
+              "chars": 434,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.1767578125
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 232.188,
+                "solver_runs": 1,
+                "solver_ms": 232.098,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 234.463,
+              "chars": 435,
+              "sources": {
+                "solver": 1
+              }
+            },
+            {
+              "tool": "run_solver",
+              "args": {
+                "melt_temp_c": 230.0,
+                "thickness_mm": 2.0,
+                "diffusivity_mm2_s": 0.1,
+                "htc_w_m2k": 2500.0,
+                "latent_heat_kj_kg": 40.0,
+                "mould_temp_c": 76.14013671875
+              },
+              "ok": true,
+              "cost": {
+                "wall_ms": 228.982,
+                "solver_runs": 1,
+                "solver_ms": 228.903,
+                "surrogate_evals": 0,
+                "surrogate_ms": 0.0,
+                "cache_hit": false
+              },
+              "client_ms": 231.34,
+              "chars": 437,
+              "sources": {
+                "solver": 1
+              }
+            }
+          ],
+          "error_c": -0.015799887478351593,
+          "within_resolution": true
+        }
+      ]
+    }
+  ]
+}
