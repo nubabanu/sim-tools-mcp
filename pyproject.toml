@@ -38,3 +38,6 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "bench/readme.py" = ["E501"]  # sentences of the README
+
+[tool.typos.default]
+extend-ignore-re = ['\b[0-9a-f]{12,}\b']  # content hashes such as ds-b17ba686b995
