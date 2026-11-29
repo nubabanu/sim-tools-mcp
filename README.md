@@ -1,8 +1,17 @@
 # sim-tools-mcp
 
+[![ci](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml)
+
 An MCP server that lets an AI agent use my [cooling-surrogate](https://github.com/zuhalsicim/cooling-surrogate)
 pipeline: run the finite-volume solver, ask the surrogate, sweep one input, check an answer against
 physics, and compare surrogate and solver. I built it to answer one question.
+
+Can an agent use a simulation and its fast surrogate through tool calls without ever getting a surrogate number it should not trust?
+Here, yes. Of 694 calls the surrogate must not answer (invalid, malformed, outside the training box, or failing a physics check), it answered 0. With the int8 copy that the gate in cooling-surrogate blocked loaded on purpose, 71 of 200 answers failed a physics check, all 71 went to the solver, and no answer that fails a check reached the agent.
+A scripted agent found the warmest mould temperature for an 8 s cooling time in 7 tool calls and 475 ms, 0.032 K below the solver's own answer; the solver alone took 13 calls and 2.59 s. A surrogate call over stdio takes 2.30 ms at the median.
+The numbers are in [`results/`](results/), and CI checks on every push that the results section below matches them.
+
+To reproduce: `pip install -r requirements-dev.txt && pip install -e . --no-deps`, then `python -m bench.run_all` and `python -m bench.readme` (CPU only; the whole measurement took 239 s on one AMD CPU under Windows 11). Details under [Run it](#run-it).
 
 ## The question
 
