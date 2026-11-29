@@ -34,7 +34,7 @@ Security checks for the workflows: actions not pinned to a commit, the checkout 
 
 ### gitleaks
 
-Stops a commit that contains a key, a token or a password. Before a commit it reads what is staged; in CI, where nothing is staged, the step "No secret in any commit" reads the whole history (hence `fetch-depth: 0`). GitHub's secret scanning is off for this repository, and it would report a secret only after the push. Rejected: the gitleaks GitHub Action, a second copy of the same tool with a version of its own to keep up to date.
+Stops a commit that contains a key, a token or a password. Before a commit it reads what is staged; in CI, where nothing is staged, the step "No secret in any commit" reads the whole history (hence `fetch-depth: 0`). GitHub's secret scanning and push protection are on as well, but they act only when a commit reaches GitHub; gitleaks stops it before it leaves the machine. Rejected: the gitleaks GitHub Action, a second copy of the same tool with a version of its own to keep up to date.
 
 ### Coverage in the run summary
 
@@ -50,7 +50,7 @@ A tag such as `v7` can be moved to other code; a commit SHA cannot. The version 
 
 ### Dependabot
 
-Once a week, one grouped pull request per ecosystem: GitHub Actions, the pre-commit hooks and pip (`requirements*.txt`). A release is proposed only when it is seven days old, so a broken or hijacked release is usually withdrawn before it gets here. Rejected: Renovate, which needs an app, and updating by hand, which does not happen.
+Once a week, one grouped pull request per ecosystem: GitHub Actions, the pre-commit hooks and pip (`requirements*.txt`). A release is proposed only when it is seven days old, so a broken or hijacked release is usually withdrawn before it gets here. `requirements.txt` holds the versions the published results were measured with, as `results/environment.json` records them (MCP, PyTorch, NumPy, SciPy, pydantic). Its pull requests are never merged automatically: a bump to one of these pins needs a new run of `bench/` first, and is merged together with that run's results or closed. Rejected: Renovate, which needs an app, and updating by hand, which does not happen.
 
 ### CodeQL
 
