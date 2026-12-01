@@ -32,5 +32,5 @@ pre-commit run --all-files                           # every hook, as CI runs th
 - Result files are written by the code. Never edit one by hand; run the code again.
 - `src/cooling_surrogate/` is a byte-for-byte copy of the commit named in its `UPSTREAM.json`, and CI compares it. Never edit it here; change cooling-surrogate and copy again.
 - No dead code: no unused functions, arguments, settings or commented-out code.
-- Comments say why, not what: no section banners, no emoji, no docstrings that repeat the signature, no marketing words.
+- Comments say why the code does something, not what it does.
 - A new dependency, tool, limit or threshold gets a short entry in DECISIONS.md: why, and which alternative was rejected.
