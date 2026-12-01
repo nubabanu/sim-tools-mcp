@@ -10,12 +10,13 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 BEGIN, END = "<!-- results:begin -->", "<!-- results:end -->"
 
 
-def load(results: Path) -> dict:
+def load(results: Path) -> dict[str, dict[str, Any]]:
     return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(results.glob("*.json"))}
 
 
@@ -33,11 +34,12 @@ def ms(x: float) -> str:
     return f"{x:.2f} ms"
 
 
-def _run(q: dict, plan: str) -> dict:
-    return next(r for r in q["runs"] if r["plan"] == plan)
+def _run(q: dict[str, Any], plan: str) -> dict[str, Any]:
+    res: dict[str, Any] = next(r for r in q["runs"] if r["plan"] == plan)
+    return res
 
 
-def render(r: dict) -> str:
+def render(r: dict[str, dict[str, Any]]) -> str:
     corr, safe, lat, ses, env = r["correctness"], r["safety"], r["latency"], r["agent_session"], r["environment"]
     q1, q2 = ses["questions"]
     s1, p1, o1 = _run(q1, "sweep"), _run(q1, "points"), _run(q1, "solver")

@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import shutil
+from typing import Any
 
 import numpy as np
 import pytest
@@ -103,7 +104,7 @@ def test_check_margins_give_the_same_verdicts_as_the_library(toolbox):
     """check_physics reports values; a value above its limit must be exactly a violation in checks.py."""
     params = np.array([[c["args"][n] for n in physics.PARAM_NAMES] for c in fixed_cases()])
     net8, meta = model.load(BUNDLE_DIR / "model")
-    outputs = [
+    outputs: list[Any] = [
         physics.solve(params),
         model.predict(toolbox.net, toolbox.meta, params),
         model.predict(model.quantize_int8(net8), meta, params),  # fails often: both sides get exercised

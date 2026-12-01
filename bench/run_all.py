@@ -13,6 +13,7 @@ import sys
 import time
 from importlib.metadata import version
 from pathlib import Path
+from typing import Any
 
 import anyio
 
@@ -27,12 +28,12 @@ def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", file=sys.stderr, flush=True)
 
 
-def write(out: Path, name: str, obj: dict) -> None:
+def write(out: Path, name: str, obj: dict[str, Any]) -> None:
     text = json.dumps(obj, indent=2, allow_nan=False) + "\n"
     (out / f"{name}.json").write_text(text, encoding="utf-8", newline="\n")
 
 
-async def main(out: Path, sizes: dict) -> None:
+async def main(out: Path, sizes: dict[str, int]) -> None:
     out.mkdir(parents=True, exist_ok=True)
     timings = {}
 

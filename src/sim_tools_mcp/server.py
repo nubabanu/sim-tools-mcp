@@ -84,7 +84,7 @@ def _strip_titles(node: Any) -> Any:
 
 
 def input_schema(args: type[BaseModel]) -> dict[str, Any]:
-    schema = _strip_titles(args.model_json_schema())
+    schema: dict[str, Any] = _strip_titles(args.model_json_schema())
     schema.pop("description", None)
     schema.setdefault("properties", {})
     return schema
@@ -110,7 +110,7 @@ def tool_definitions() -> list[Tool]:
     ]
 
 
-def to_result(envelope: dict) -> CallToolResult:
+def to_result(envelope: dict[str, Any]) -> CallToolResult:
     text = json.dumps(envelope, separators=(",", ":"), allow_nan=False)
     return CallToolResult(
         content=[TextContent(type="text", text=text)],
@@ -119,13 +119,15 @@ def to_result(envelope: dict) -> CallToolResult:
     )
 
 
-def build_server(toolbox: ToolBox) -> Server:
+def build_server(toolbox: ToolBox) -> Server[Any, Any]:
     tools = tool_definitions()
 
-    async def list_tools(ctx: ServerRequestContext, params: PaginatedRequestParams | None) -> ListToolsResult:
+    async def list_tools(
+        _ctx: ServerRequestContext[Any, Any], _params: PaginatedRequestParams | None
+    ) -> ListToolsResult:
         return ListToolsResult(tools=tools)
 
-    async def call_tool(ctx: ServerRequestContext, params: CallToolRequestParams) -> CallToolResult:
+    async def call_tool(_ctx: ServerRequestContext[Any, Any], params: CallToolRequestParams) -> CallToolResult:
         # Computed on the event loop's own thread, one call at a time. In a worker thread the surrogate's
         # many short numpy and torch steps kept waiting for the GIL: a 41-point sweep took several times
         # longer there than in a plain script. A stdio server has one client, so nothing waits behind it.
@@ -141,7 +143,7 @@ def build_server(toolbox: ToolBox) -> Server:
     )
 
 
-async def _serve_stdio(server: Server) -> None:
+async def _serve_stdio(server: Server[Any, Any]) -> None:
     async with stdio_server() as (read_stream, write_stream):
         await server.run(read_stream, write_stream, server.create_initialization_options())
 

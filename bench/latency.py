@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import statistics
 import time
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 import torch
@@ -25,7 +27,7 @@ from .clients import call, connect
 SLOW_WARMUP = 2
 
 
-def _stats(ms: list[float]) -> dict:
+def _stats(ms: list[float]) -> dict[str, Any]:
     return {
         "n": len(ms),
         "median_ms": round(statistics.median(ms), 4),
@@ -33,38 +35,38 @@ def _stats(ms: list[float]) -> dict:
     }
 
 
-def _timed(fn, *args) -> float:
+def _timed(fn: Callable[..., Any], *args: Any) -> float:
     start = time.perf_counter()
     fn(*args)
     return 1000.0 * (time.perf_counter() - start)
 
 
-def _p(args: dict) -> np.ndarray:
+def _p(args: dict[str, Any]) -> np.ndarray[Any, Any]:
     return np.array([[float(args[n]) for n in physics.PARAM_NAMES]])
 
 
-def scenarios(fast: int, slow: int, seed: int) -> list[dict]:
+def scenarios(fast: int, slow: int, seed: int) -> list[dict[str, Any]]:
     net, meta = model.load(BUNDLE_DIR / "model")
 
-    def surrogate_guarded(args):
+    def surrogate_guarded(args: dict[str, Any]) -> None:
         p = _p(args)
         checks.run_all(model.predict(net, meta, p), p)
 
-    def out_of_box(args):
+    def out_of_box(args: dict[str, Any]) -> None:
         p = _p(args)
         checks.run_all(model.predict(net, meta, p), p)
         physics.solve(p)
 
-    def solver(args):
+    def solver(args: dict[str, Any]) -> None:
         physics.solve(_p(args))
 
-    def sweep(args):
-        values = np.linspace(args["start"], args["stop"], args["points"])
-        p = np.repeat(_p({**args, "mould_temp_c": 0.0}), args["points"], axis=0)
+    def sweep(args: dict[str, Any]) -> None:
+        values = np.linspace(float(args["start"]), float(args["stop"]), int(args["points"]))
+        p = np.repeat(_p({**args, "mould_temp_c": 0.0}), int(args["points"]), axis=0)
         p[:, 1] = values
         checks.run_all(model.predict(net, meta, p), p)
 
-    def compare(args):
+    def compare(args: dict[str, Any]) -> None:
         p = _p(args)
         pred = model.predict(net, meta, p)
         checks.run_all(pred, p)
@@ -125,16 +127,16 @@ def scenarios(fast: int, slow: int, seed: int) -> list[dict]:
     ]
 
 
-async def run(fast: int = 200, slow: int = 15, seed: int = 11, warmup: int = 5) -> dict:
+async def run(fast: int = 200, slow: int = 15, seed: int = 11, warmup: int = 5) -> dict[str, Any]:
     torch.set_num_threads(1)
     toolbox = ToolBox.load()
-    rows = []
+    rows: list[dict[str, Any]] = []
     async with connect("stdio") as client:
         for sc in scenarios(fast, slow, seed):
             inputs = sc["inputs"]
             w = sc.get("warmup", warmup)
             warm, timed = inputs[:w], inputs[w:]
-            row: dict = {"scenario": sc["name"], "tool": sc["tool"]}
+            row: dict[str, Any] = {"scenario": sc["name"], "tool": sc["tool"]}
             if sc.get("check"):
                 # check_physics needs stored answers: make them first in both layers, then check them.
                 ids_tool = [toolbox.call("predict_cooling", a)["result_id"] for a in inputs]

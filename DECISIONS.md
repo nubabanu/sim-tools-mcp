@@ -16,9 +16,9 @@ One file, `.pre-commit-config.yaml`, lists every check with a pinned version. Th
 
 One fast tool for lint, import order and formatting. It used to run as a step of the test job; now it runs once, in the pre-commit job, at the same version (0.17.6) as in `requirements-dev.txt`. Rejected: flake8, isort and black, three tools for what ruff does alone.
 
-### No type checker yet
+### mypy --strict, vulture and import-linter
 
-On 29 Nov 2026 `mypy --strict` reported 136 errors in 16 of 19 files (without the copied `src/cooling_surrogate/`). 110 of them are missing type annotations (`no-untyped-def`, `no-untyped-call`, `type-arg`); the other 26 need reading one by one. Adding the annotations touches most functions, so it is a change of its own, reviewed on its own, not a lint fix. Until then mypy is not a hook.
+`mypy --strict` checks `src/sim_tools_mcp/`, `bench/` and `tests/` in CI (`ci.yml` job `test`), while leaving the byte-for-byte vendored `src/cooling_surrogate/` untouched via `follow_imports = "silent"`. `vulture` enforces the zero-dead-code rule automatically, and `import-linter` enforces two contracts: top-down layering (`sim_tools_mcp.__main__` -> `sim_tools_mcp.server` -> `sim_tools_mcp.tools`) and a forbidden-import boundary proving `sim_tools_mcp.tools` never imports `mcp` directly. Rejected: running `mypy` inside an isolated pre-commit hook environment without the installed runtime dependencies.
 
 ### typos
 
@@ -59,3 +59,21 @@ GitHub's code scanning for the Python code: injection, path traversal, unsafe de
 ### AGENTS.md
 
 The contributor guide (setup, checks, layout, rules for every change) is `AGENTS.md`, the file name that coding tools also read, so there is one guide for everyone. Rejected: rules spread over the README, where nobody looks for them before a change.
+
+## MCP server and physics-guarded routing
+
+### Low-level MCP `Server` instead of `FastMCP` decorators
+
+`sim_tools_mcp/server.py` wires `list_tools` and `call_tool` directly on `mcp.server.Server` rather than using decorator magic. That keeps the exact unit-annotated JSON schemas from `tools.py` (with Pydantic `title` noise stripped to save context tokens) and ensures invalid arguments (`"230"`, `true`, out-of-range values, extra keys) return a structured `CallToolResult(is_error=True)` envelope with `code`, `reason` and `hint` that an agent can recover from, rather than an opaque JSON-RPC protocol error.
+
+### Executing `ToolBox.call` on the stdio event-loop thread
+
+In a stdio MCP server there is a single connected host client and requests arrive sequentially. Dispatching short NumPy and single-thread PyTorch surrogate calls to a worker thread (`anyio.to_thread.run_sync`) caused repeated GIL handoffs that made a 41-point sweep several times slower than a direct script call. Running `toolbox.call` inline on the loop thread keeps median `predict_cooling` stdio round-trip latency at `2.30 ms` (`0.40 ms` in-process).
+
+### Two-gate solver fallback and batched out-of-box sweeps
+
+`predict_cooling` and `sweep_parameter` share `_route` in the exact guard order of `cooling-surrogate/service.py`: any point outside `TRAIN_BOX` (`out_of_box`) or any surrogate prediction violating one of the five conservation/monotonicity checks (`within_bounds`, `cools_monotonically`, `coolest_at_face`, `energy_balance`, `ejects_at_cooling_time`) is recomputed by the Crank-Nicolson finite-volume solver (`physics.solve`) and tagged in `source` and `fallback_reason`. In `sweep_parameter`, all fallback points are gathered into a single `params[rows]` batch for one vectorised solver call, cutting the 97-point out-of-box design query to `1.37 s` vs `3.01 s` for solver-only bisection.
+
+### Content-addressed `result_id` and bounded in-memory store
+
+Every stored tool call receives a deterministic `r-<16 hex>` digest over `{tool, canonical args, weights_sha256, model_version, library_commit}` in a 4,096-entry LRU `OrderedDict`. Repeated identical calls return in `0.02 ms` without recomputing, and `check_physics` inspects the full `(B, 12, 33)` temperature field and `(B, 12)` heat curve by `result_id` so agents never pay the token cost of echoing large arrays back over MCP.

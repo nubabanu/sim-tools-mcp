@@ -67,7 +67,7 @@ class Param:
         below = value <= self.high if self.high_inclusive else value < self.high
         return bool(above and below)
 
-    def schema(self) -> dict:
+    def schema(self) -> dict[str, Any]:
         lo, hi = data.TRAIN_BOX[self.name]
         return {
             "unit": self.unit,
@@ -99,12 +99,13 @@ assert tuple(PARAMS) == physics.PARAM_NAMES
 def _param_field(name: str, required: bool = True) -> Any:
     p = PARAMS[name]
     lo, hi = data.TRAIN_BOX[name]
-    bounds = {("ge" if p.low_inclusive else "gt"): p.low, ("le" if p.high_inclusive else "lt"): p.high}
+    bounds: dict[str, Any] = {("ge" if p.low_inclusive else "gt"): p.low, ("le" if p.high_inclusive else "lt"): p.high}
     text = (
         f"{p.meaning.capitalize()}, {p.unit}. Allowed: {p.allowed()}. "
         f"The surrogate was trained on {lo:g} to {hi:g}; outside that the solver answers."
     )
-    return Field(... if required else None, description=text, **bounds)
+    default: Any = ... if required else None
+    return Field(default, description=text, **bounds)
 
 
 _STRICT = ConfigDict(extra="forbid", strict=True, allow_inf_nan=False)
@@ -122,7 +123,7 @@ class ProcessInputs(BaseModel):
     htc_w_m2k: float = _param_field("htc_w_m2k")
     latent_heat_kj_kg: float = _param_field("latent_heat_kj_kg")
 
-    def as_array(self) -> np.ndarray:
+    def as_array(self) -> np.ndarray[Any, Any]:
         return np.array([[float(getattr(self, name)) for name in physics.PARAM_NAMES]])
 
     def inputs(self) -> dict[str, float]:
@@ -133,7 +134,7 @@ _PROFILE_FIELD = Field(
     False,
     description="Also return the temperature profiles: 12 output times by 33 positions from mid-plane to face.",
 )
-_OUT_OF_BOX_FIELD = Field(
+_OUT_OF_BOX_FIELD: Any = Field(
     "solver",
     description=(
         "What to do when an input is outside the training box: 'solver' answers with the solver "
@@ -192,7 +193,7 @@ class SweepArgs(BaseModel):
             raise ValueError(f"{' and '.join(bad)} must be allowed values of {self.parameter}: {p.allowed()}")
         return self
 
-    def grid(self) -> tuple[np.ndarray, np.ndarray]:
+    def grid(self) -> tuple[np.ndarray[Any, Any], np.ndarray[Any, Any]]:
         values = np.linspace(self.start, self.stop, self.points)
         params = np.empty((self.points, len(physics.PARAM_NAMES)))
         for j, name in enumerate(physics.PARAM_NAMES):
@@ -209,28 +210,24 @@ class CheckArgs(BaseModel):
     )
 
 
-# ---------------------------------------------------------------------------------------------
-# Refusals
-
-
 class Refusal(Exception):
-    def __init__(self, code: str, reason: str, hint: str, details: dict | None = None):
+    def __init__(self, code: str, reason: str, hint: str, details: dict[str, Any] | None = None) -> None:
         super().__init__(reason)
         self.code, self.reason, self.hint, self.details = code, reason, hint, details
 
-    def as_dict(self) -> dict:
-        out = {"code": self.code, "reason": self.reason, "hint": self.hint}
+    def as_dict(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"code": self.code, "reason": self.reason, "hint": self.hint}
         if self.details:
             out["details"] = self.details
         return out
 
 
-def _describe_error(err: dict, args_model: type[BaseModel]) -> str:
+def _describe_error(err: Any, args_model: type[BaseModel]) -> str:
     loc = ".".join(str(part) for part in err["loc"]) or "arguments"
     name = str(err["loc"][0]) if err["loc"] else ""
     got = err.get("input")
     if not err["loc"]:
-        return "arguments: " + err["msg"].removeprefix("Value error, ")
+        return "arguments: " + str(err["msg"]).removeprefix("Value error, ")
     if err["type"] == "missing":
         text = f"{loc}: required"
     elif err["type"] == "extra_forbidden":
@@ -254,10 +251,6 @@ def _invalid(exc: ValidationError, args_model: type[BaseModel]) -> Refusal:
     )
 
 
-# ---------------------------------------------------------------------------------------------
-# Results, cost, the store
-
-
 @dataclass
 class Cost:
     solver_runs: int = 0
@@ -266,7 +259,7 @@ class Cost:
     surrogate_ms: float = 0.0
     cache_hit: bool = False
 
-    def as_dict(self, wall_ms: float) -> dict:
+    def as_dict(self, wall_ms: float) -> dict[str, Any]:
         return {
             "wall_ms": round(wall_ms, 3),
             "solver_runs": self.solver_runs,
@@ -281,20 +274,20 @@ class Cost:
 class Outputs:
     """What check_physics needs of a stored answer: inputs and the returned outputs, per case."""
 
-    params: np.ndarray  # (B, 6)
-    t_cool: np.ndarray  # (B,)
-    field: np.ndarray  # (B, F, N)
-    heat: np.ndarray  # (B, F)
+    params: np.ndarray[Any, Any]  # (B, 6)
+    t_cool: np.ndarray[Any, Any]  # (B,)
+    field: np.ndarray[Any, Any]  # (B, F, N)
+    heat: np.ndarray[Any, Any]  # (B, F)
 
 
 @dataclass
 class Stored:
     tool: str
-    answer: dict
+    answer: dict[str, Any]
     outputs: Outputs
 
 
-def result_id(tool: str, args: BaseModel, model_info: dict) -> str:
+def result_id(tool: str, args: BaseModel, model_info: dict[str, Any]) -> str:
     """Content address of an answer: tool, validated arguments, model weights, library commit."""
     key = {
         "tool": tool,
@@ -307,7 +300,7 @@ def result_id(tool: str, args: BaseModel, model_info: dict) -> str:
     return "r-" + hashlib.sha256(blob).hexdigest()[:16]
 
 
-def _profile(thickness_mm: float, t_cool: float, field_c: np.ndarray) -> dict:
+def _profile(thickness_mm: float, t_cool: float, field_c: np.ndarray[Any, Any]) -> dict[str, Any]:
     return {
         "positions_mm": np.linspace(0.0, thickness_mm / 2.0, model.N_NODES).tolist(),
         "times_s": (physics.FRACTIONS * t_cool).tolist(),
@@ -335,7 +328,7 @@ CHECK_LIMITS = {
 }
 
 
-def check_values(out: Outputs) -> dict[str, np.ndarray]:
+def check_values(out: Outputs) -> dict[str, np.ndarray[Any, Any]]:
     case = physics.Case.from_params(out.params)
     below_mould = case.t_mould - out.field.min(axis=(1, 2))
     above_melt = out.field.max(axis=(1, 2)) - case.t_melt
@@ -351,27 +344,23 @@ def check_values(out: Outputs) -> dict[str, np.ndarray]:
     }
 
 
-# ---------------------------------------------------------------------------------------------
-# The tool box
-
-
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
     title: str
     description: str
     args: type[BaseModel]
-    handler: Callable[..., tuple[dict, Outputs | None]]
+    handler: Callable[..., tuple[dict[str, Any], Outputs | None]]
     stores: bool
 
 
 @dataclass
 class ToolBox:
-    net: torch.nn.Module
+    net: Any
     meta: model.ModelMeta
-    info: dict
+    info: dict[str, Any]
     store_size: int = STORE_SIZE
-    _store: OrderedDict = field(default_factory=OrderedDict, repr=False)
+    _store: OrderedDict[str, Stored] = field(default_factory=OrderedDict, repr=False)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def __post_init__(self) -> None:
@@ -385,7 +374,7 @@ class ToolBox:
         for breaking physics; it exists here only to test that the guard catches such answers.
         """
         torch.set_num_threads(1)
-        info = json.loads((bundle_dir / "bundle.json").read_text())
+        info = json.loads((bundle_dir / "bundle.json").read_text(encoding="utf-8"))
         digest = data.sha256_file(bundle_dir / "model" / "weights.pt")
         if digest != info["weights_sha256"]:
             raise RuntimeError(f"weights SHA-256 {digest} is not the registered {info['weights_sha256']}")
@@ -398,9 +387,7 @@ class ToolBox:
             info = {**info, "model_version": info["model_version"] + "-int8", "quantized": True}
         return cls(net=net, meta=meta, info=info)
 
-    # -- the one entry point -------------------------------------------------------------------
-
-    def call(self, tool: str, arguments: Any = None) -> dict:
+    def call(self, tool: str, arguments: Any = None) -> dict[str, Any]:
         start = time.perf_counter()
         cost = Cost()
         try:
@@ -417,8 +404,8 @@ class ToolBox:
                 raise _invalid(exc, spec.args) from None
             rid = result_id(tool, args, self.info) if spec.stores else None
             with self._lock:
-                stored = self._store.get(rid) if rid else None
-                if stored is not None:
+                stored = self._store.get(rid) if rid is not None else None
+                if stored is not None and rid is not None:
                     self._store.move_to_end(rid)
                     answer, cost.cache_hit = stored.answer, True
                 else:
@@ -427,15 +414,13 @@ class ToolBox:
                         self._store[rid] = Stored(tool, answer, outputs)
                         while len(self._store) > self.store_size:
                             self._store.popitem(last=False)
-            envelope = {"ok": True, "tool": tool, "result_id": rid, "answer": answer}
+            envelope: dict[str, Any] = {"ok": True, "tool": tool, "result_id": rid, "answer": answer}
         except Refusal as refusal:
             envelope = {"ok": False, "tool": tool, "refusal": refusal.as_dict()}
         envelope["cost"] = cost.as_dict(1000.0 * (time.perf_counter() - start))
         return envelope
 
-    # -- the two engines, timed ----------------------------------------------------------------
-
-    def _solve(self, params: np.ndarray, cost: Cost) -> physics.Solution:
+    def _solve(self, params: np.ndarray[Any, Any], cost: Cost) -> physics.Solution:
         start = time.perf_counter()
         try:
             sol = physics.solve(params)
@@ -448,20 +433,21 @@ class ToolBox:
             ) from None
         finally:
             cost.solver_ms += 1000.0 * (time.perf_counter() - start)
-        cost.solver_runs += params.shape[0]
+        cost.solver_runs += int(params.shape[0])
         return sol
 
-    def _surrogate(self, params: np.ndarray, cost: Cost) -> tuple[model.Prediction, list[list[str]]]:
+    def _surrogate(self, params: np.ndarray[Any, Any], cost: Cost) -> tuple[model.Prediction, list[list[str]]]:
         start = time.perf_counter()
         pred = model.predict(self.net, self.meta, params)
         verdicts = checks.run_all(pred, params)
         failed = [[name for name, bad in verdicts.items() if bad[i]] for i in range(params.shape[0])]
         cost.surrogate_ms += 1000.0 * (time.perf_counter() - start)
-        cost.surrogate_evals += params.shape[0]
+        cost.surrogate_evals += int(params.shape[0])
         return pred, failed
 
-    def outside(self, params: np.ndarray) -> list[list[str]]:
-        return monitor.out_of_box(params, self.lo, self.hi)
+    def outside(self, params: np.ndarray[Any, Any]) -> list[list[str]]:
+        res: list[list[str]] = monitor.out_of_box(params, self.lo, self.hi)
+        return res
 
     def box(self) -> dict[str, list[float]]:
         return {name: [float(self.lo[i]), float(self.hi[i])] for i, name in enumerate(physics.PARAM_NAMES)}
@@ -470,11 +456,7 @@ class ToolBox:
         return self._store.get(rid)
 
 
-# ---------------------------------------------------------------------------------------------
-# Handlers. Each returns (answer, outputs to keep for check_physics or None).
-
-
-def _describe(tb: ToolBox, args: DescribeArgs, cost: Cost) -> tuple[dict, None]:
+def _describe(tb: ToolBox, _args: DescribeArgs, _cost: Cost) -> tuple[dict[str, Any], None]:
     answer = {
         "problem": (
             "1D cooling of a moulded polymer wall against the mould, with latent heat of crystallisation. "
@@ -517,10 +499,10 @@ def _describe(tb: ToolBox, args: DescribeArgs, cost: Cost) -> tuple[dict, None]:
     return answer, None
 
 
-def _solver(tb: ToolBox, args: SolverArgs, cost: Cost) -> tuple[dict, Outputs]:
+def _solver(tb: ToolBox, args: SolverArgs, cost: Cost) -> tuple[dict[str, Any], Outputs]:
     params = args.as_array()
     sol = tb._solve(params, cost)
-    answer = {
+    answer: dict[str, Any] = {
         "inputs": args.inputs(),
         "cooling_time_s": float(sol.t_cool[0]),
         "heat_removed_kj_m2": float(sol.heat[0, -1] / 1e3),
@@ -531,17 +513,17 @@ def _solver(tb: ToolBox, args: SolverArgs, cost: Cost) -> tuple[dict, Outputs]:
     return answer, Outputs(params, sol.t_cool, sol.field, sol.heat)
 
 
-def _route(tb: ToolBox, params: np.ndarray, on_out_of_box: str, cost: Cost) -> dict:
+def _route(tb: ToolBox, params: np.ndarray[Any, Any], on_out_of_box: str, cost: Cost) -> dict[str, Any]:
     """The guard shared by predict_cooling and sweep_parameter, the same order as service.py."""
     outside = tb.outside(params)
     if on_out_of_box == "refuse" and any(outside):
-        rows = [i for i, o in enumerate(outside) if o]
+        rows_list = [i for i, o in enumerate(outside) if o]
         names = sorted({n for o in outside for n in o})
         raise Refusal(
             "outside_training_box",
-            f"{len(rows)} of {len(outside)} cases have inputs outside the training box: " + ", ".join(names),
+            f"{len(rows_list)} of {len(outside)} cases have inputs outside the training box: " + ", ".join(names),
             "Call again with on_out_of_box='solver' to let the solver answer, or use run_solver.",
-            {"cases": rows, "training_box": tb.box()},
+            {"cases": rows_list, "training_box": tb.box()},
         )
     pred, failed = tb._surrogate(params, cost)
     reason = ["out_of_box" if o else ("physics_check" if f else None) for o, f in zip(outside, failed, strict=True)]
@@ -559,10 +541,10 @@ def _route(tb: ToolBox, params: np.ndarray, on_out_of_box: str, cost: Cost) -> d
     }
 
 
-def _predict(tb: ToolBox, args: PredictArgs, cost: Cost) -> tuple[dict, Outputs]:
+def _predict(tb: ToolBox, args: PredictArgs, cost: Cost) -> tuple[dict[str, Any], Outputs]:
     r = _route(tb, args.as_array(), args.on_out_of_box, cost)
-    out = r["outputs"]
-    answer = {
+    out: Outputs = r["outputs"]
+    answer: dict[str, Any] = {
         "inputs": args.inputs(),
         "cooling_time_s": float(out.t_cool[0]),
         "heat_removed_kj_m2": float(out.heat[0, -1] / 1e3),
@@ -577,12 +559,12 @@ def _predict(tb: ToolBox, args: PredictArgs, cost: Cost) -> tuple[dict, Outputs]
     return answer, out
 
 
-def _sweep(tb: ToolBox, args: SweepArgs, cost: Cost) -> tuple[dict, Outputs]:
+def _sweep(tb: ToolBox, args: SweepArgs, cost: Cost) -> tuple[dict[str, Any], Outputs]:
     values, params = args.grid()
     r = _route(tb, params, args.on_out_of_box, cost)
-    out = r["outputs"]
+    out: Outputs = r["outputs"]
     fixed = {n: float(getattr(args, n)) for n in physics.PARAM_NAMES if n != args.parameter}
-    answer = {
+    answer: dict[str, Any] = {
         "parameter": args.parameter,
         "unit": PARAMS[args.parameter].unit,
         "fixed_inputs": fixed,
@@ -597,14 +579,14 @@ def _sweep(tb: ToolBox, args: SweepArgs, cost: Cost) -> tuple[dict, Outputs]:
     return answer, out
 
 
-def _compare(tb: ToolBox, args: CompareArgs, cost: Cost) -> tuple[dict, None]:
+def _compare(tb: ToolBox, args: CompareArgs, cost: Cost) -> tuple[dict[str, Any], None]:
     params = args.as_array()
     pred, failed = tb._surrogate(params, cost)
     sol = tb._solve(params, cost)
     truth = data.Split(inputs=params, t_cool=sol.t_cool, field=sol.field, heat=sol.heat)
     err = metrics.errors(pred, truth)
     outside = tb.outside(params)[0]
-    answer = {
+    answer: dict[str, Any] = {
         "inputs": args.inputs(),
         "outside_training_box": outside,
         "predict_cooling_would_use": "solver" if (outside or failed[0]) else "surrogate",
@@ -626,7 +608,7 @@ def _compare(tb: ToolBox, args: CompareArgs, cost: Cost) -> tuple[dict, None]:
     return answer, None
 
 
-def _check(tb: ToolBox, args: CheckArgs, cost: Cost) -> tuple[dict, None]:
+def _check(tb: ToolBox, args: CheckArgs, _cost: Cost) -> tuple[dict[str, Any], None]:
     stored = tb.stored(args.result_id)
     if stored is None:
         raise Refusal(

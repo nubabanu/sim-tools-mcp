@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "sim-tools-mcp"
 version = "1.0.0"
 description = "MCP tools that let an AI agent run and query a verified cooling simulation and its surrogate safely."
+readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 
@@ -16,7 +17,7 @@ sim-tools-mcp = "sim_tools_mcp.server:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-sim_tools_mcp = ["model_v1/*.json", "model_v1/model/*"]
+sim_tools_mcp = ["py.typed", "model_v1/*.json", "model_v1/model/*"]
 cooling_surrogate = ["LICENSE"]
 
 [tool.pytest.ini_options]
@@ -34,10 +35,71 @@ target-version = "py312"
 extend-exclude = ["src/cooling_surrogate"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C90", "PL", "RUF"]
+ignore = [
+    "PLC0415",  # deferred imports in optional HTTP/environment helpers
+    "PLR0913",  # explicit benchmark/question parameters are clearer than wrapper dicts
+    "PLR0914",  # benchmark and report functions assemble multiple summary columns in one scope
+    "PLR0915",  # bench/readme.py renders the full Markdown report in one linear function
+    "PLR0917",  # positional helper parameters match call sites
+    "PLR2004",  # domain thresholds and grid counts
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15
 
 [tool.ruff.lint.per-file-ignores]
 "bench/readme.py" = ["E501"]  # sentences of the README
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+files = ["src/sim_tools_mcp", "bench", "tests"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["cooling_surrogate.*"]
+follow_imports = "silent"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["anyio.*", "fastapi.*", "mcp.*", "scipy.*", "torch.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "conftest",
+    "test_mcp",
+    "test_results",
+    "test_tools",
+    "test_vendored",
+]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false
+
+[tool.vulture]
+paths = ["src/sim_tools_mcp", "bench"]
+min_confidence = 80
+
+[tool.importlinter]
+root_package = "sim_tools_mcp"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Plain-Python tool layer never imports MCP transport"
+type = "forbidden"
+source_modules = ["sim_tools_mcp.tools"]
+forbidden_modules = ["mcp"]
+
+[[tool.importlinter.contracts]]
+name = "CLI entrypoint -> MCP server -> plain-Python tools"
+type = "layers"
+layers = [
+    "sim_tools_mcp.__main__",
+    "sim_tools_mcp.server",
+    "sim_tools_mcp.tools",
+]
 
 [tool.typos.default]
 extend-ignore-re = ['\b[0-9a-f]{12,}\b']  # content hashes such as ds-b17ba686b995

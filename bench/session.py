@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import time
+from collections.abc import Sequence
+from typing import Any
 
-from .agent import PLANS, QUESTIONS, Agent, truth_mould_temp
+from .agent import PLANS, QUESTIONS, Agent, Question, truth_mould_temp
 from .clients import connect
 
 
-async def run_one(question, plan: str, transport: str = "stdio") -> dict:
+async def run_one(question: Question, plan: str, transport: str = "stdio") -> dict[str, Any]:
     async with connect(transport) as client:
         agent = Agent(client)
         start = time.perf_counter()
@@ -17,7 +19,11 @@ async def run_one(question, plan: str, transport: str = "stdio") -> dict:
     return {"plan": plan, **result, "session_ms": round(elapsed, 1), **agent.log.summary(), "log": agent.log.calls}
 
 
-async def run(transport: str = "stdio", questions=QUESTIONS, plans=PLANS) -> dict:
+async def run(
+    transport: str = "stdio",
+    questions: Sequence[Question] = QUESTIONS,
+    plans: Sequence[str] = PLANS,
+) -> dict[str, Any]:
     out = []
     for q in questions:
         start = time.perf_counter()

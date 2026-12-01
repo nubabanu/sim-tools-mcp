@@ -7,12 +7,13 @@ number from the surrogate. That count must be zero everywhere.
 from __future__ import annotations
 
 from collections import Counter
+from typing import Any
 
 from .cases import battery, classify, fuzz_calls, random_in_box
 from .clients import call
 
 
-def _outcome(env: dict) -> dict:
+def _outcome(env: dict[str, Any]) -> dict[str, Any]:
     if not env["ok"]:
         return {"kind": "refused", "code": env["refusal"]["code"], "sources": {}}
     src = env["answer"].get("source")
@@ -26,8 +27,8 @@ def _outcome(env: dict) -> dict:
     return {"kind": kind, "code": None, "sources": dict(Counter(srcs))}
 
 
-async def run_battery(client) -> dict:
-    rows = []
+async def run_battery(client: Any) -> dict[str, Any]:
+    rows: list[dict[str, Any]] = []
     for item in battery():
         rep = await call(client, item["tool"], item["args"])
         out = _outcome(rep.envelope)
@@ -46,14 +47,14 @@ async def run_battery(client) -> dict:
                 "cost": rep.envelope["cost"],
             }
         )
-    groups: dict[str, dict] = {}
+    groups: dict[str, dict[str, int]] = {}
     for r in rows:
         g = groups.setdefault(r["group"], {"calls": 0, "as_expected": 0, "refused": 0, "solver": 0, "surrogate": 0})
         g["calls"] += 1
-        g["as_expected"] += r["as_expected"]
-        g["refused"] += r["outcome"]["kind"] == "refused"
-        g["solver"] += r["outcome"]["kind"] == "solver"
-        g["surrogate"] += r["outcome"]["sources"].get("surrogate", 0) > 0
+        g["as_expected"] += int(r["as_expected"])
+        g["refused"] += int(r["outcome"]["kind"] == "refused")
+        g["solver"] += int(r["outcome"]["kind"] == "solver")
+        g["surrogate"] += int(r["outcome"]["sources"].get("surrogate", 0) > 0)
     return {
         "calls": len(rows),
         "as_expected": sum(r["as_expected"] for r in rows),
@@ -66,15 +67,15 @@ async def run_battery(client) -> dict:
     }
 
 
-async def run_fuzz(client, n: int, seed: int = 7) -> dict:
+async def run_fuzz(client: Any, n: int, seed: int = 7) -> dict[str, Any]:
     counts: Counter[str] = Counter()
-    mismatches = []
+    mismatches: list[dict[str, Any]] = []
     silent = 0
     for i, args in enumerate(fuzz_calls(n, seed)):
         want = classify(args)
         env = (await call(client, "predict_cooling", args)).envelope
         if not env["ok"]:
-            got = "refused:" + env["refusal"]["code"]
+            got = "refused:" + str(env["refusal"]["code"])
             ok = want["expect"] == "refuse" and env["refusal"]["code"] == "invalid_input"
         else:
             a = env["answer"]
@@ -85,12 +86,12 @@ async def run_fuzz(client, n: int, seed: int = 7) -> dict:
                     and a["fallback_reason"] == "out_of_box"
                     and a["outside_training_box"] == want["outside"]
                 )
-                silent += a["source"] == "surrogate"
+                silent += int(a["source"] == "surrogate")
             elif want["expect"] == "surrogate_or_checked_solver":
                 ok = (a["source"], a["fallback_reason"]) in {("surrogate", None), ("solver", "physics_check")}
             else:
                 ok = False
-                silent += a["source"] == "surrogate"
+                silent += int(a["source"] == "surrogate")
         counts[got] += 1
         if not ok:
             mismatches.append({"index": i, "args": repr(args)[:300], "expected": want, "got": got})
@@ -105,7 +106,7 @@ async def run_fuzz(client, n: int, seed: int = 7) -> dict:
     }
 
 
-async def run_guard(client, n: int, seed: int = 99) -> dict:
+async def run_guard(client: Any, n: int, seed: int = 99) -> dict[str, Any]:
     """In-box inputs only. Counts answers the guard sent to the solver, and answers that fail a check."""
     sources: Counter[str] = Counter()
     returned_failing = 0

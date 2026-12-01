@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from typing import Any
 
 import numpy as np
 
@@ -18,7 +19,7 @@ from sim_tools_mcp.tools import BUNDLE_DIR
 from .cases import fixed_cases
 from .clients import call
 
-SWEEPS = (
+SWEEPS: tuple[dict[str, Any], ...] = (
     {"parameter": "mould_temp_c", "start": 20.0, "stop": 90.0, "points": 15},
     {"parameter": "thickness_mm", "start": 0.5, "stop": 5.0, "points": 10},
 )
@@ -32,10 +33,10 @@ class Direct:
         self.lo, self.hi = data.box_arrays(data.TRAIN_BOX)
 
     @staticmethod
-    def params(args: dict) -> np.ndarray:
+    def params(args: dict[str, Any]) -> np.ndarray[Any, Any]:
         return np.array([[float(args[n]) for n in physics.PARAM_NAMES]])
 
-    def guarded(self, p: np.ndarray) -> dict:
+    def guarded(self, p: np.ndarray[Any, Any]) -> dict[str, Any]:
         """What predict_cooling must do, written out: service.py's order of guards."""
         pred = model.predict(self.net, self.meta, p)
         verdicts = checks.run_all(pred, p)
@@ -54,9 +55,9 @@ class Tally:
     def __init__(self) -> None:
         self.checked: Counter[str] = Counter()
         self.equal: Counter[str] = Counter()
-        self.mismatches: list[dict] = []
+        self.mismatches: list[dict[str, Any]] = []
 
-    def same(self, name: str, label: str, got, want) -> None:
+    def same(self, name: str, label: str, got: Any, want: Any) -> None:
         self.checked[name] += 1
         if got == want:
             self.equal[name] += 1
@@ -65,7 +66,7 @@ class Tally:
                 {"comparison": name, "case": label, "got": repr(got)[:200], "want": repr(want)[:200]}
             )
 
-    def report(self) -> dict:
+    def report(self) -> dict[str, Any]:
         return {
             "comparisons": {k: {"checked": self.checked[k], "equal": self.equal[k]} for k in self.checked},
             "checked": sum(self.checked.values()),
@@ -74,7 +75,7 @@ class Tally:
         }
 
 
-async def run(client) -> dict:
+async def run(client: Any) -> dict[str, Any]:
     direct = Direct()
     http = _service_client()
     tally = Tally()
@@ -173,7 +174,11 @@ async def run(client) -> dict:
         )
 
         # check_physics against checks.run_all on the same outputs
-        for rid, outputs in ((solver_id, sol), (predict_id, model.Prediction(g["t"], g["field"], g["heat"]))):
+        pairs: tuple[tuple[str, Any], ...] = (
+            (solver_id, sol),
+            (predict_id, model.Prediction(g["t"], g["field"], g["heat"])),
+        )
+        for rid, outputs in pairs:
             a = (await call(client, "check_physics", {"result_id": rid})).envelope["answer"]
             want = {n: int(v.sum()) for n, v in checks.run_all(outputs, p).items()}
             got = {n: c["violated_cases"] for n, c in a["checks"].items()}
@@ -183,9 +188,9 @@ async def run(client) -> dict:
     for sweep in SWEEPS:
         fixed = {n: v for n, v in cases[-2]["args"].items() if n != sweep["parameter"]}
         r = (await call(client, "sweep_parameter", {**fixed, **sweep})).envelope["answer"]
-        values = np.linspace(sweep["start"], sweep["stop"], sweep["points"])
-        p = np.repeat(direct.params({**fixed, sweep["parameter"]: 0.0}), sweep["points"], axis=0)
-        p[:, physics.PARAM_NAMES.index(sweep["parameter"])] = values
+        values = np.linspace(float(sweep["start"]), float(sweep["stop"]), int(sweep["points"]))
+        p = np.repeat(direct.params({**fixed, sweep["parameter"]: 0.0}), int(sweep["points"]), axis=0)
+        p[:, physics.PARAM_NAMES.index(str(sweep["parameter"]))] = values
         g = direct.guarded(p)
         label = f"sweep {sweep['parameter']}"
         tally.same(
@@ -208,22 +213,22 @@ async def run(client) -> dict:
     return out
 
 
-def _service_client():
+def _service_client() -> Any:
     from fastapi.testclient import TestClient
 
     return TestClient(service.create_app(BUNDLE_DIR))
 
 
-async def determinism(first, second) -> dict:
+async def determinism(first: Any, second: Any) -> dict[str, Any]:
     """Same calls in two server processes, and twice in one: answers and result ids byte for byte."""
-    calls = []
+    calls: list[tuple[str, dict[str, Any]]] = []
     for case in fixed_cases():
         calls.append(("run_solver", case["args"]))
         calls.append(("predict_cooling", {**case["args"], "include_profile": True}))
     fixed = {n: v for n, v in fixed_cases()[-2]["args"].items() if n != "mould_temp_c"}
     calls.append(("sweep_parameter", {**fixed, **SWEEPS[0]}))
 
-    def key(env: dict) -> str:
+    def key(env: dict[str, Any]) -> str:
         return json.dumps({"result_id": env.get("result_id"), "answer": env.get("answer")}, sort_keys=True)
 
     a1 = [key((await call(first, t, args)).envelope) for t, args in calls]

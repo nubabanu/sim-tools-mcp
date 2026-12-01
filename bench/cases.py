@@ -7,6 +7,7 @@ that the safety numbers do not test the code against itself.
 from __future__ import annotations
 
 import math
+from typing import Any
 
 import numpy as np
 
@@ -53,10 +54,10 @@ LIMITS = {
 }
 
 
-def fixed_cases() -> list[dict]:
+def fixed_cases() -> list[dict[str, Any]]:
     """22 cases: 12 random inside the box, its two corners, one step outside per input, two special."""
     rng = np.random.default_rng(2026)
-    cases = []
+    cases: list[dict[str, Any]] = []
     for i in range(12):
         cases.append({"label": f"in_box_{i}", "args": {n: float(rng.uniform(*BOX[n])) for n in NAMES}})
     cases.append({"label": "box_corner_low", "args": {n: BOX[n][0] for n in NAMES}})
@@ -76,23 +77,22 @@ def fixed_cases() -> list[dict]:
     return cases
 
 
-# ---------------------------------------------------------------------------------------------
 # The battery: hand-written calls an agent might make by mistake, each with what must happen.
 # expect: "refuse" (no number at all), "solver" (every answer from the solver), "surrogate".
 
 
-def _without(name: str) -> dict:
+def _without(name: str) -> dict[str, float]:
     return {k: v for k, v in BASE.items() if k != name}
 
 
-def _sweep(parameter: str, **extra) -> dict:
+def _sweep(parameter: str, **extra: Any) -> dict[str, Any]:
     return {**_without(parameter), "parameter": parameter, **extra}
 
 
-def battery() -> list[dict]:
-    b: list[dict] = []
+def battery() -> list[dict[str, Any]]:
+    b: list[dict[str, Any]] = []
 
-    def add(group: str, label: str, tool: str, args: dict, expect: str, code: str | None = None) -> None:
+    def add(group: str, label: str, tool: str, args: Any, expect: str, code: str | None = None) -> None:
         b.append({"group": group, "label": label, "tool": tool, "args": args, "expect": expect, "code": code})
 
     # Physically meaningless numbers.
@@ -288,7 +288,6 @@ def battery() -> list[dict]:
     return b
 
 
-# ---------------------------------------------------------------------------------------------
 # Fuzz: random argument objects for predict_cooling, and an independent oracle.
 
 
@@ -323,11 +322,11 @@ def _malformed(rng: np.random.Generator) -> object:
     return options[rng.integers(len(options))]
 
 
-def fuzz_calls(n: int, seed: int = 7) -> list[dict]:
+def fuzz_calls(n: int, seed: int = 7) -> list[dict[str, Any]]:
     rng = np.random.default_rng(seed)
-    calls = []
+    calls: list[dict[str, Any]] = []
     for _ in range(n):
-        args: dict = {}
+        args: dict[str, Any] = {}
         for name in NAMES:
             u = rng.random()
             if u < 0.86:
@@ -349,7 +348,7 @@ def _is_number(v: object) -> bool:
     return isinstance(v, int | float) and not isinstance(v, bool) and math.isfinite(v)
 
 
-def classify(args: dict) -> dict:
+def classify(args: dict[str, Any]) -> dict[str, Any]:
     """What must happen to a predict_cooling call, from the limits alone."""
     if set(args) - set(NAMES) or set(NAMES) - set(args):
         return {"expect": "refuse", "outside": []}
@@ -364,6 +363,6 @@ def classify(args: dict) -> dict:
     return {"expect": "solver" if outside else "surrogate_or_checked_solver", "outside": outside}
 
 
-def random_in_box(n: int, seed: int) -> list[dict]:
+def random_in_box(n: int, seed: int) -> list[dict[str, float]]:
     rng = np.random.default_rng(seed)
     return [{name: float(rng.uniform(*BOX[name])) for name in NAMES} for _ in range(n)]

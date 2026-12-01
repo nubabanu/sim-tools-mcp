@@ -44,9 +44,9 @@ class Question:
 
 @dataclass
 class Log:
-    calls: list[dict] = field(default_factory=list)
+    calls: list[dict[str, Any]] = field(default_factory=list)
 
-    def summary(self) -> dict:
+    def summary(self) -> dict[str, Any]:
         by_tool: dict[str, int] = {}
         for c in self.calls:
             by_tool[c["tool"]] = by_tool.get(c["tool"], 0) + 1
@@ -63,15 +63,16 @@ class Log:
 
 
 class Agent:
-    def __init__(self, client: Any):
+    def __init__(self, client: Any) -> None:
         self.client = client
         self.log = Log()
+        self.fixed: dict[str, float] = {}
 
-    async def call(self, tool: str, args: dict) -> dict:
+    async def call(self, tool: str, args: dict[str, Any]) -> dict[str, Any]:
         start = time.perf_counter()
         result = await self.client.call_tool(tool, args)
         ms = 1000.0 * (time.perf_counter() - start)
-        env = result.structured_content
+        env: dict[str, Any] = result.structured_content
         self.log.calls.append(
             {
                 "tool": tool,
@@ -87,18 +88,21 @@ class Agent:
             raise RuntimeError(f"{tool} refused: {env['refusal']['reason']}")
         return env
 
-    async def cooling(self, mould_c: float, tool: str) -> tuple[float, dict]:
+    async def cooling(self, mould_c: float, tool: str) -> tuple[float, dict[str, Any]]:
         env = await self.call(tool, {**self.fixed, "mould_temp_c": mould_c})
-        return env["answer"]["cooling_time_s"], env
+        return float(env["answer"]["cooling_time_s"]), env
 
     async def read_limits(self, q: Question) -> tuple[float, float]:
         """describe_model first: the search range must be allowed values of mould_temp_c."""
         info = (await self.call("describe_model", {}))["answer"]["inputs"]["mould_temp_c"]["allowed"]
-        low = max(q.low_c, info["min"])
-        high = min(q.high_c, info["max"] if info["max_inclusive"] else math.nextafter(info["max"], -math.inf))
+        low = max(q.low_c, float(info["min"]))
+        high = min(
+            q.high_c,
+            float(info["max"]) if info["max_inclusive"] else math.nextafter(float(info["max"]), -math.inf),
+        )
         return low, high
 
-    async def confirm(self, q: Question, below: float, above: float, step: float) -> tuple[float, dict]:
+    async def confirm(self, q: Question, below: float, above: float, step: float) -> tuple[float, dict[str, Any]]:
         """With the solver: cooling time at `below` meets the target and at `above` it does not."""
         checks = []
         for _ in range(20):
@@ -115,25 +119,25 @@ class Agent:
             return below, {"solver_at_answer_s": t_below, "solver_at_next_s": t_above, "adjustments": checks}
         raise RuntimeError("could not confirm the crossing with the solver")
 
-    async def plan_sweep(self, q: Question) -> dict:
+    async def plan_sweep(self, q: Question) -> dict[str, Any]:
         self.fixed = q.fixed
         low, high = await self.read_limits(q)
         coarse = (await self.call("sweep_parameter", self._sweep_args(low, high, q.coarse())))["answer"]
         k = _last_at_or_below(coarse["cooling_time_s"], q.target_s)
         if k is None or k == len(coarse["values"]) - 1:
             return {"answer_c": None, "note": "the target is not crossed in the range"}
-        a, b = coarse["values"][k], coarse["values"][k + 1]
+        a, b = float(coarse["values"][k]), float(coarse["values"][k + 1])
         n_fine = round((b - a) / q.resolution_c) + 1
         fine_env = await self.call("sweep_parameter", self._sweep_args(a, b, n_fine))
         fine = fine_env["answer"]
         # The ends of the fine grid repeat coarse points; confirm() fixes an off-by-one step either way.
         j = min(_last_at_or_below(fine["cooling_time_s"], q.target_s) or 0, n_fine - 2)
         physics_ok = (await self.call("check_physics", {"result_id": fine_env["result_id"]}))["answer"]["all_passed"]
-        step = fine["values"][1] - fine["values"][0]
-        answer, proof = await self.confirm(q, fine["values"][j], fine["values"][j + 1], step)
+        step = float(fine["values"][1] - fine["values"][0])
+        answer, proof = await self.confirm(q, float(fine["values"][j]), float(fine["values"][j + 1]), step)
         return {"answer_c": answer, "physics_checks_passed": physics_ok, **proof}
 
-    async def plan_points(self, q: Question) -> dict:
+    async def plan_points(self, q: Question) -> dict[str, Any]:
         self.fixed = q.fixed
         low, high = await self.read_limits(q)
         t_low, _ = await self.cooling(low, "predict_cooling")
@@ -154,7 +158,7 @@ class Agent:
         answer, proof = await self.confirm(q, low, high, high - low)
         return {"answer_c": answer, "physics_checks_passed": physics_ok, **proof}
 
-    async def plan_solver(self, q: Question) -> dict:
+    async def plan_solver(self, q: Question) -> dict[str, Any]:
         self.fixed = q.fixed
         low, high = await self.read_limits(q)
         t_low, _ = await self.cooling(low, "run_solver")
@@ -167,7 +171,7 @@ class Agent:
             low, high = (mid, high) if t_mid <= q.target_s else (low, mid)
         return {"answer_c": low, "solver_brackets_the_target": True}
 
-    def _sweep_args(self, start: float, stop: float, points: int) -> dict:
+    def _sweep_args(self, start: float, stop: float, points: int) -> dict[str, Any]:
         return {**self.fixed, "parameter": "mould_temp_c", "start": start, "stop": stop, "points": points}
 
 
@@ -176,7 +180,7 @@ def _last_at_or_below(times: list[float], target: float) -> int | None:
     return idx[-1] if idx else None
 
 
-def _sources(env: dict) -> dict:
+def _sources(env: dict[str, Any]) -> dict[str, int]:
     if not env["ok"]:
         return {}
     src = env["answer"].get("source")

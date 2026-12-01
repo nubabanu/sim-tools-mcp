@@ -11,6 +11,9 @@ pip install -r requirements-dev.txt && pip install -e . --no-deps
 pip install pre-commit==4.7.0 && pre-commit install  # hooks run before every commit
 pytest -q
 coverage run -m pytest -q && coverage report         # with coverage, as in CI
+mypy                                                 # strict static type checks
+vulture                                              # dead-code check
+lint-imports                                         # module boundary contracts
 python -m bench.readme --check                       # the README results match results/
 pre-commit run --all-files                           # every hook, as CI runs them
 ```
@@ -31,4 +34,3 @@ pre-commit run --all-files                           # every hook, as CI runs th
 - No dead code: no unused functions, arguments, settings or commented-out code.
 - Comments say why, not what: no section banners, no emoji, no docstrings that repeat the signature, no marketing words.
 - A new dependency, tool, limit or threshold gets a short entry in DECISIONS.md: why, and which alternative was rejected.
-- Commits are authored as `Zuhal Karadavut <94466074+zuhalsicim@users.noreply.github.com>`; a message says what changed and why, with no trailers.
