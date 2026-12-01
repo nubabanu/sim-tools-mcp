@@ -2,7 +2,7 @@
 
 Every comparison is exact (==) on numbers that went through the protocol as JSON. Direct calls use
 cooling_surrogate's functions the way a script would; the HTTP comparison uses cooling-surrogate's own
-FastAPI service on the same model.
+FastAPI service on the same model, with MKL on one thread in its request threads too (bench/__init__.py).
 """
 
 from __future__ import annotations

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+import bench  # noqa: F401  # before torch loads: one MKL thread in every thread (bench/__init__.py)
 from sim_tools_mcp.tools import ToolBox
 
 

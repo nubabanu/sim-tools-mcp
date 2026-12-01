@@ -94,7 +94,8 @@ def render(r: dict[str, dict[str, Any]]) -> str:
     w(
         f"Every tool answer equals the direct library call: {corr['equal']} of {corr['checked']} comparisons on "
         f"{len(corr['cases'])} fixed cases, exact float equality after the JSON round trip, including against "
-        f"cooling-surrogate's own HTTP service. A second server process gave byte-identical answers and result ids "
+        f"cooling-surrogate's own HTTP service, with MKL on one thread as the service is configured (see Limits). "
+        f"A second server process gave byte-identical answers and result ids "
         f"({det['same_in_second_process']} of {det['calls']}), and repeated calls came from the result store "
         f"({det['repeats_served_from_store']} of {det['calls']}, {det['solver_runs_on_repeat']} solver runs)."
     )

@@ -37,7 +37,7 @@ With a 12 s budget the answer lies above 60 °C, where the surrogate was never t
 
 Of 694 calls the surrogate must not answer (invalid, malformed, outside the training box, or failing a physics check), it answered 0. 74 hand-written calls of that kind were all handled as planned (74 of 74): 59 refused with a code, a reason and a hint, the rest answered by the solver. 1,000 random calls matched an independent check of the limits every time (0 mismatches). With a broken model loaded on purpose, the int8 copy my gate in cooling-surrogate blocked, 71 of 200 answers inside the box failed a physics check and went to the solver; 0 answers that fail a check came back.
 
-Every tool answer equals the direct library call: 134 of 134 comparisons on 22 fixed cases, exact float equality after the JSON round trip, including against cooling-surrogate's own HTTP service. A second server process gave byte-identical answers and result ids (45 of 45), and repeated calls came from the result store (45 of 45, 0 solver runs).
+Every tool answer equals the direct library call: 134 of 134 comparisons on 22 fixed cases, exact float equality after the JSON round trip, including against cooling-surrogate's own HTTP service, with MKL on one thread as the service is configured (see Limits). A second server process gave byte-identical answers and result ids (45 of 45), and repeated calls came from the result store (45 of 45, 0 solver runs).
 
 Over stdio a surrogate call takes 2.30 ms at the median against 0.31 ms for the bare library call, so the protocol and the guards add about 1.99 ms. A solver call takes 221 ms (library 221 ms). Starting the server takes 4.01 s.
 
@@ -197,6 +197,12 @@ with cooling-surrogate, and a small version of the whole measurement.
   what that leaves out.
 - The latency numbers come from one machine, one torch thread and stdio. Over HTTP or on other hardware
   they will differ.
+- cooling-surrogate's HTTP service sets one torch thread when it starts, but torch passes that to MKL
+  only for the thread that starts it. The service answers in request threads, where MKL then uses every
+  core, and on some Intel CPUs (CI's Xeon 8370C runners) heat removed differs from the library call in
+  its last digits. The measurement and the tests set `MKL_NUM_THREADS=1` before torch loads
+  (`bench/__init__.py`), so the service is compared as it is configured. Started without that setting
+  on such a CPU, it can differ in those digits.
 - The result store lives in the server process. It is lost on restart, and `check_physics` only knows ids
   from the same process. It keeps the last 4,096 answers.
 - The guard checks each input against its own range, as in cooling-surrogate. A combination that is rare
