@@ -119,7 +119,7 @@ def to_result(envelope: dict[str, Any]) -> CallToolResult:
     )
 
 
-def build_server(toolbox: ToolBox) -> Server[Any, Any]:
+def build_server(toolbox: ToolBox) -> Server[Any]:
     tools = tool_definitions()
 
     async def list_tools(
@@ -143,7 +143,7 @@ def build_server(toolbox: ToolBox) -> Server[Any, Any]:
     )
 
 
-async def _serve_stdio(server: Server[Any, Any]) -> None:
+async def _serve_stdio(server: Server[Any]) -> None:
     async with stdio_server() as (read_stream, write_stream):
         await server.run(read_stream, write_stream, server.create_initialization_options())
 

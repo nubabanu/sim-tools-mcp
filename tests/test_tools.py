@@ -32,9 +32,11 @@ def test_every_input_in_every_schema_has_unit_range_and_box():
 
 def test_tools_are_marked_read_only_and_idempotent():
     for tool in tool_definitions():
-        assert tool.annotations.read_only_hint and tool.annotations.idempotent_hint
-        assert not tool.annotations.destructive_hint and not tool.annotations.open_world_hint
-        assert tool.output_schema["required"] == ["ok", "tool", "cost"]
+        annotations, schema = tool.annotations, tool.output_schema
+        assert annotations is not None and schema is not None, tool.name
+        assert annotations.read_only_hint and annotations.idempotent_hint
+        assert not annotations.destructive_hint and not annotations.open_world_hint
+        assert schema["required"] == ["ok", "tool", "cost"]
 
 
 @pytest.mark.parametrize(
