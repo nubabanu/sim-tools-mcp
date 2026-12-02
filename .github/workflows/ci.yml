@@ -95,7 +95,7 @@ jobs:
           path: quick-results/
 
   dependency-review:
-    if: ${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' && !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
