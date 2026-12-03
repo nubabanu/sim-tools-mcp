@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=70"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,6 +9,30 @@ description = "MCP tools that let an AI agent run and query a verified cooling s
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zuhal Karadavut" }]
+keywords = ["mcp", "model-context-protocol", "ai-agents", "physics-simulation", "surrogate-model", "safety"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "torch>=2.5",
+    "pydantic>=2.10",
+    "mcp>=1.2",
+]
+
+[project.urls]
+Homepage = "https://zuhalsicimkaradavut.com/projects/cooling-surrogate/"
+Repository = "https://github.com/zuhalsicim/sim-tools-mcp"
+Issues = "https://github.com/zuhalsicim/sim-tools-mcp/issues"
 
 [project.scripts]
 sim-tools-mcp = "sim_tools_mcp.server:main"
