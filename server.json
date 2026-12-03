@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zuhalsicim/sim-tools-mcp",
+  "title": "Sim Tools MCP",
+  "description": "Physics-verified cooling simulation and neural surrogate MCP server with strict safety gates.",
+  "websiteUrl": "https://zuhalsicimkaradavut.com/projects/cooling-surrogate/",
+  "repository": {
+    "url": "https://github.com/zuhalsicim/sim-tools-mcp",
+    "source": "github"
+  },
+  "version": "1.0.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "sim-tools-mcp",
+      "version": "1.0.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

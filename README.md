@@ -233,3 +233,7 @@ with cooling-surrogate, and a small version of the whole measurement.
 - The bad calls and the fuzz odds are mine. They cover the mistakes I could think of, not every input.
 
 MIT licence.
+
+Listed on [Glama MCP](https://glama.ai/mcp/servers/zuhalsicim/sim-tools-mcp) (tool listing and online MCP Inspector).
+
+<!-- mcp-name: io.github.zuhalsicim/sim-tools-mcp -->
