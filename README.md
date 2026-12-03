@@ -1,8 +1,29 @@
 # sim-tools-mcp
 
+[![PyPI](https://img.shields.io/pypi/v/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
+[![Python 3.12+](https://img.shields.io/pypi/pyversions/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
 [![ci](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Solver & surrogate:** [cooling-surrogate](https://zuhalsicimkaradavut.com/projects/cooling-surrogate/) · **Portfolio & proof:** [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com) · **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
+**PyPI:** [pypi.org/project/sim-tools-mcp](https://pypi.org/project/sim-tools-mcp/) · **Solver & surrogate:** [cooling-surrogate](https://zuhalsicimkaradavut.com/projects/cooling-surrogate/) · **Portfolio & proof:** [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com) · **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
+
+## Install and Connect (MCP)
+
+```bash
+pip install sim-tools-mcp
+```
+
+Add to Claude Desktop, Cursor, or any stdio MCP client:
+
+```json
+{
+  "mcpServers": {
+    "sim-tools": {
+      "command": "sim-tools-mcp"
+    }
+  }
+}
+```
 
 An MCP server that lets an AI agent use my [cooling-surrogate](https://github.com/zuhalsicim/cooling-surrogate)
 pipeline: run the finite-volume solver, ask the surrogate, sweep one input, check an answer against
