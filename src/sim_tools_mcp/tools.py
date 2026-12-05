@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The tools an agent can call, as plain Python. `server.py` only puts them on MCP.
 
 Every call returns one JSON object, an envelope:

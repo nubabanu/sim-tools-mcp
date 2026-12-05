@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Ways to reach the server: a real stdio subprocess (what a host does) or in memory (tests)."""
 
 from __future__ import annotations

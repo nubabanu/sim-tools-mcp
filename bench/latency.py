@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Latency: each tool over a real stdio connection, against the same work done by direct calls.
 
 Three layers per scenario, on the same inputs:

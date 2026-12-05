@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """A scripted agent: a deterministic MCP client that answers a design question with the tools.
 
 No language model. It follows a fixed plan, reads only what the tools return, and keeps a log of

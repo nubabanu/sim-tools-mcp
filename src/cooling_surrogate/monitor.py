@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Monitoring: flag inputs outside the training box, and measure live error from the request log.
 
 The service calls `out_of_box` on every request. Offline, `report` reads the service's request log

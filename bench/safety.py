@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Safety: bad calls are refused, out-of-box calls go to the solver, and nothing slips through.
 
 "Silent surrogate answer" means: a call whose inputs are invalid or outside the training box got a

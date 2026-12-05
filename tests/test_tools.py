@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The tool layer on its own: inputs, refusals, routing, the store, the checks."""
 
 from __future__ import annotations

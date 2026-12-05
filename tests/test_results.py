@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The committed result files say what the README says, and what the tests demand."""
 
 from __future__ import annotations

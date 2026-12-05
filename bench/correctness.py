@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Correctness: tool answers against direct calls of the library, on fixed cases.
 
 Every comparison is exact (==) on numbers that went through the protocol as JSON. Direct calls use

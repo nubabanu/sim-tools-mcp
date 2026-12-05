@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Write the results part of README.md from results/*.json, or check that it matches.
 
 python -m bench.readme           # rewrite the block between the markers

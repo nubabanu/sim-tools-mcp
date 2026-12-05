@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Fixed inputs for the measurements: correctness cases, the bad-call battery, the fuzz generator.
 
 The oracle in `classify` is written from the limits as plain comparisons, not from tools.py, so

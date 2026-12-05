@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The MCP server: the tools of tools.py on the SDK's low-level Server, served over stdio.
 
 The low-level Server is used on purpose. It advertises exactly the input schemas written in

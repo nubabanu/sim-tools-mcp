@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Through the MCP client: correctness, safety and the agent session, in memory and over stdio."""
 
 from __future__ import annotations

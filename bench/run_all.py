@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Run every measurement and write results/*.json. The README's numbers are made from these files.
 
 python -m bench.run_all             # the full run (a few minutes on one CPU)

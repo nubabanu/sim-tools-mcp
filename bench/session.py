@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """End-to-end: the scripted agent answers the design questions over stdio, one fresh server per run."""
 
 from __future__ import annotations

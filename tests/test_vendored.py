@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """The vendored cooling-surrogate files and the model are byte for byte what UPSTREAM.json records."""
 
 from __future__ import annotations
