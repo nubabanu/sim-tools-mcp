@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """Datasets of solver runs, versioned by content.
 
 A dataset is a folder `data/<version>/` with one sub-folder per split and a `manifest.json`. The

@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """The surrogate: a small MLP from the six process parameters to the solver's outputs.
 
 Targets are scaled so that the network never has to learn units:

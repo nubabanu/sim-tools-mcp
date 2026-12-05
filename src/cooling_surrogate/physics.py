@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """Cooling of a moulded wall against the mould: a 1D finite-volume solver and the exact series.
 
 The wall of a moulded part (thickness s) starts at the melt temperature. Both faces lose heat to the

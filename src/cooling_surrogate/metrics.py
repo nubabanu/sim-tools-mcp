@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """Per-case errors against the solver, and the intervals reported around them."""
 
 from __future__ import annotations

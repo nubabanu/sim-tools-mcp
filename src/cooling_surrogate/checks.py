@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """Physics checks on a prediction. Each returns a boolean per case: True means the case violates it.
 
 The same checks run in the gate (over a test set) and in the service (on every answer, before it is

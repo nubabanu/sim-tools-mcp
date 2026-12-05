@@ -1,6 +1,3 @@
-# SPDX-License-Identifier: MIT
-# Copyright (c) 2026 Zuhal Karadavut
-
 """HTTP service for the promoted model, with the solver as fallback.
 
 Every request goes through two guards before the surrogate's answer is returned:
