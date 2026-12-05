@@ -7,6 +7,8 @@
 
 **PyPI:** [pypi.org/project/sim-tools-mcp](https://pypi.org/project/sim-tools-mcp/) · **Solver & surrogate:** [cooling-surrogate](https://zuhalsicimkaradavut.com/projects/cooling-surrogate/) · **Portfolio & proof:** [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com) · **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
 
+![sim-tools-mcp: Physics-Gated MCP Surrogate Routing](assets/mcp_physics_gate.png)
+
 ## Install and Connect (MCP)
 
 ```bash
