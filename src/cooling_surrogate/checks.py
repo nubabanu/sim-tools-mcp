@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (c) 2026 Zuhal Karadavut
 
 """Physics checks on a prediction. Each returns a boolean per case: True means the case violates it.

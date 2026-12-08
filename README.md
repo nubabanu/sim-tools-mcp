@@ -3,7 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
 [![Python 3.12+](https://img.shields.io/pypi/pyversions/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
 [![ci](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **PyPI:** [pypi.org/project/sim-tools-mcp](https://pypi.org/project/sim-tools-mcp/) · **Solver & surrogate:** [cooling-surrogate](https://zuhalsicimkaradavut.com/projects/cooling-surrogate/) · **Portfolio & proof:** [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com) · **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
 
