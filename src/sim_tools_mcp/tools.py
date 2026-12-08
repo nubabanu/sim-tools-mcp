@@ -12,7 +12,8 @@ Every call returns one JSON object, an envelope:
 bytes, in the same process or a new one. `cost` is measured on every call (wall time, solver runs,
 surrogate evaluations, whether the answer came from the result store).
 
-The physics, the surrogate and the checks are cooling-surrogate's code, unchanged (src/cooling_surrogate).
+The physics and the surrogate are cooling-surrogate's code (src/cooling_surrogate). The physics
+checks there are one margin per rule; a case fails when that margin is above its tolerance.
 What this module adds is the part an agent needs: typed inputs with units and limits, refusals that say
 what was wrong and what to do instead, the solver as automatic fallback outside the training box or
 when an answer fails a physics check, and a store of the last 4,096 results so that a repeated call
@@ -348,19 +349,31 @@ def _profile(thickness_mm: float, t_cool: float, field_c: np.ndarray[Any, Any]) 
     }
 
 
-# Margins behind each physics check, in the check's own unit; a case violates a check when its
-# value is above the limit. tests/test_tools.py checks that these give the same verdicts as checks.py.
+# The limit on each margin from checks.margins, plus the unit and the sentence an agent reads.
+# A case violates a check when its margin is above that limit: the same comparison as checks.run_all.
 CHECK_LIMITS = {
-    "within_bounds": (checks.TOL_K, "K", "how far the answer goes below the mould or above the melt temperature"),
-    "cools_monotonically": (checks.TOL_K, "K", "largest warming of any point between two output times"),
-    "coolest_at_face": (checks.TOL_K, "K", "largest rise from mid-plane towards the mould face"),
+    "within_bounds": (
+        checks.LIMITS["within_bounds"],
+        "K",
+        "how far the answer goes below the mould or above the melt temperature",
+    ),
+    "cools_monotonically": (
+        checks.LIMITS["cools_monotonically"],
+        "K",
+        "largest warming of any point between two output times",
+    ),
+    "coolest_at_face": (
+        checks.LIMITS["coolest_at_face"],
+        "K",
+        "largest rise from mid-plane towards the mould face",
+    ),
     "energy_balance": (
-        checks.TOL_ENERGY,
+        checks.LIMITS["energy_balance"],
         "fraction",
         "mismatch of heat removed and drop in stored enthalpy, over the heat the wall can give off",
     ),
     "ejects_at_cooling_time": (
-        checks.TOL_EJECT_K,
+        checks.LIMITS["ejects_at_cooling_time"],
         "K",
         "distance of the mid-plane from the ejection temperature at the answered cooling time",
     ),
@@ -368,19 +381,8 @@ CHECK_LIMITS = {
 
 
 def check_values(out: Outputs) -> dict[str, np.ndarray[Any, Any]]:
-    case = physics.Case.from_params(out.params)
-    below_mould = case.t_mould - out.field.min(axis=(1, 2))
-    above_melt = out.field.max(axis=(1, 2)) - case.t_melt
-    start = case.half * physics.enthalpy(case.t_melt, case.latent)
-    stored = physics.stored_heat(out.field, case, physics.N_CELLS)
-    residual = np.abs(start[:, None] - stored - out.heat) / physics.removable_heat(case)[:, None]
-    return {
-        "within_bounds": np.maximum(below_mould, above_melt),
-        "cools_monotonically": np.diff(out.field, axis=1).max(axis=(1, 2)),
-        "coolest_at_face": (out.field - np.minimum.accumulate(out.field, axis=2)).max(axis=(1, 2)),
-        "energy_balance": residual.max(axis=1),
-        "ejects_at_cooling_time": np.abs(out.field[:, -1, 0] - physics.T_EJECT),
-    }
+    pred = model.Prediction(t_cool=out.t_cool, field=out.field, heat=out.heat)
+    return checks.margins(pred, physics.Case.from_params(out.params))
 
 
 def _array_bytes(array: np.ndarray[Any, Any]) -> bytes:

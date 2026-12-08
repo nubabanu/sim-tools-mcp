@@ -191,19 +191,40 @@ def test_default_store_path(monkeypatch, tmp_path):
     assert default_store_path() == Path.home() / ".sim-tools-mcp" / "results.sqlite"
 
 
-def test_check_margins_give_the_same_verdicts_as_the_library(toolbox):
-    """check_physics reports values; a value above its limit must be exactly a violation in checks.py."""
+def test_physics_margins_have_one_implementation(monkeypatch, toolbox):
+    """The report, run_all, and each named check read checks.margins. A violation is that margin above its limit."""
+    import inspect
+
+    report = inspect.getsource(check_values)
+    assert "checks.margins" in report
+    assert "minimum.accumulate" not in report
+
+    seen: list[str] = []
+    real = checks.margins
+
+    def spy(pred: model.Prediction, case: physics.Case) -> dict[str, np.ndarray[Any, Any]]:
+        seen.append("margins")
+        return real(pred, case)
+
+    monkeypatch.setattr(checks, "margins", spy)
     params = np.array([[c["args"][n] for n in physics.PARAM_NAMES] for c in fixed_cases()])
     net8, meta = model.load(BUNDLE_DIR / "model")
     outputs: list[Any] = [
         physics.solve(params),
         model.predict(toolbox.net, toolbox.meta, params),
-        model.predict(model.quantize_int8(net8), meta, params),  # fails often: both sides get exercised
+        model.predict(model.quantize_int8(net8), meta, params),  # fails often: the comparison is not vacuous
     ]
     violations = 0
     for out in outputs:
+        before = len(seen)
         values = check_values(Outputs(params, out.t_cool, out.field, out.heat))
+        assert len(seen) == before + 1
         verdicts = checks.run_all(out, params)
+        assert len(seen) == before + 2
+        case = physics.Case.from_params(params)
+        for name, check in checks.CHECKS.items():
+            assert np.array_equal(check(out, case), verdicts[name]), name
+        assert len(seen) == before + 2 + len(checks.CHECKS)
         for name, (limit, _, _) in CHECK_LIMITS.items():
             assert np.array_equal(values[name] > limit, verdicts[name]), name
             violations += int(verdicts[name].sum())
