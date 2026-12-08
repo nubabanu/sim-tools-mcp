@@ -38,6 +38,8 @@ The numbers are in [`results/`](results/), and CI checks on every push that the 
 
 To reproduce: `pip install -r requirements-dev.txt && pip install -e . --no-deps`, then `python -m bench.run_all` and `python -m bench.readme` (CPU only; the whole measurement took 239 s on one AMD CPU under Windows 11). Details under [Run it](#run-it).
 
+**Follow-up toolkit:** The physics-gate pattern from this server and [cooling-surrogate](https://github.com/zuhalsicim/cooling-surrogate) is now packaged for any PyTorch scientific surrogate in [`sciml-precision-audit`](https://github.com/zuhalsicim/sciml-precision-audit) (`pip install sciml-precision-audit`, Zenodo DOI [10.5281/zenodo.24952426](https://doi.org/10.5281/zenodo.24952426)), alongside a 5-domain companion preprint at [10.5281/zenodo.24952062](https://doi.org/10.5281/zenodo.24952062).
+
 ## The question
 
 Can an agent work with a simulation and its fast surrogate through tool calls, without ever getting a
@@ -214,6 +216,9 @@ with cooling-surrogate, and a small version of the whole measurement.
 
 ## Limits
 
+<details>
+<summary>Detailed limits and measurement notes (10 items)</summary>
+
 - The agent is a script, not a language model. It shows that the tools are enough to answer the question
   and how many calls each plan needs. It says nothing about how well a model would choose a plan. I did
   not run it with a model.
@@ -235,6 +240,8 @@ with cooling-surrogate, and a small version of the whole measurement.
 - The physical limits are those of cooling-surrogate's HTTP service. A wall that loses heat very slowly
   passes them, and the solver then runs to its time limit before the tool refuses with `solver_failed`.
 - The bad calls and the fuzz odds are mine. They cover the mistakes I could think of, not every input.
+
+</details>
 
 MIT licence.
 
