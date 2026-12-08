@@ -8,6 +8,10 @@ from __future__ import annotations
 import json
 import math
 import shutil
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -17,7 +21,16 @@ from bench.cases import BASE, PHYSICS_CHECK_CASE, fixed_cases
 from bench.safety import _outcome
 from cooling_surrogate import checks, model, physics
 from sim_tools_mcp.server import tool_definitions
-from sim_tools_mcp.tools import BUNDLE_DIR, CHECK_LIMITS, PARAMS, TOOLS, Outputs, ToolBox, check_values
+from sim_tools_mcp.tools import (
+    BUNDLE_DIR,
+    CHECK_LIMITS,
+    PARAMS,
+    TOOLS,
+    Outputs,
+    ToolBox,
+    check_values,
+    default_store_path,
+)
 
 
 def test_every_input_in_every_schema_has_unit_range_and_box():
@@ -98,12 +111,84 @@ def test_result_ids_depend_on_arguments_and_model():
     assert a != tb8.call("predict_cooling", BASE)["result_id"]
 
 
-def test_store_is_bounded_and_forgets_oldest():
-    tb = ToolBox.load()
+def test_store_is_bounded_and_forgets_oldest(tmp_path):
+    path = tmp_path / "results.sqlite"
+    tb = ToolBox.load(store_path=path)
     tb.store_size = 3
     ids = [tb.call("predict_cooling", {**BASE, "mould_temp_c": 30.0 + i})["result_id"] for i in range(5)]
     assert list(tb._store) == ids[2:]
     assert tb.call("check_physics", {"result_id": ids[0]})["refusal"]["code"] == "unknown_result_id"
+    again = ToolBox.load(store_path=path)
+    assert list(again._store) == ids[2:]
+    assert again.call("check_physics", {"result_id": ids[0]})["refusal"]["code"] == "unknown_result_id"
+
+
+def test_in_memory_store_is_bounded_and_forgets_oldest():
+    tb = ToolBox.load(store_size=3)
+    ids = [tb.call("predict_cooling", {**BASE, "mould_temp_c": 30.0 + i})["result_id"] for i in range(5)]
+    assert list(tb._store) == ids[2:]
+    assert tb.call("check_physics", {"result_id": ids[0]})["refusal"]["code"] == "unknown_result_id"
+
+
+def test_shared_store_two_processes_evict_by_db_seen_order_and_respect_cap(tmp_path):
+    path = tmp_path / "shared.sqlite"
+    server_a = ToolBox.load(store_path=path, store_size=3)
+    cases = [{**BASE, "mould_temp_c": 30.0 + i} for i in range(7)]
+    ids = [server_a.call("predict_cooling", cases[i])["result_id"] for i in range(3)]
+    server_b = ToolBox.load(store_path=path, store_size=3)
+
+    # A separate process reuses ids[0], advancing its `seen` in SQLite without updating server_a's memory.
+    touch_script = (
+        "import json, sys; from pathlib import Path; from sim_tools_mcp.tools import ToolBox; "
+        "tb = ToolBox.load(store_path=Path(sys.argv[1]), store_size=3); "
+        "env = tb.call('predict_cooling', json.loads(sys.argv[2])); "
+        "assert env['cost']['cache_hit'] is True, env"
+    )
+    subprocess.run(
+        [sys.executable, "-c", touch_script, str(path), json.dumps(cases[0])],
+        check=True,
+    )
+
+    # server_a writes a 4th id: SQLite must evict ids[1] (oldest in DB), not ids[0].
+    id3 = server_a.call("predict_cooling", cases[3])["result_id"]
+    with sqlite3.connect(path) as db:
+        rows = [row[0] for row in db.execute("SELECT result_id FROM answers ORDER BY seen ASC").fetchall()]
+    assert rows == [ids[2], ids[0], id3]
+
+    # Live server_b sees the DB truth: ids[1] is evicted (never served from stale memory), ids[0] and id3 work.
+    assert server_b.call("check_physics", {"result_id": ids[1]})["refusal"]["code"] == "unknown_result_id"
+    assert server_b.call("check_physics", {"result_id": ids[0]})["ok"] is True
+    assert server_b.call("check_physics", {"result_id": id3})["ok"] is True
+
+    # Interleaved writes from both servers never let SQLite exceed store_size.
+    id4 = server_b.call("predict_cooling", cases[4])["result_id"]
+    id5 = server_a.call("predict_cooling", cases[5])["result_id"]
+    id6 = server_b.call("predict_cooling", cases[6])["result_id"]
+    with sqlite3.connect(path) as db:
+        rows = [row[0] for row in db.execute("SELECT result_id FROM answers ORDER BY seen ASC").fetchall()]
+    assert rows == [id4, id5, id6]
+    restarted = ToolBox.load(store_path=path, store_size=3)
+    assert list(restarted._store) == [id4, id5, id6]
+
+
+def test_second_store_from_the_same_path_checks_the_written_id(tmp_path):
+    path = tmp_path / "results.sqlite"
+    first = ToolBox.load(store_path=path)
+    rid = first.call("predict_cooling", BASE)["result_id"]
+    assert first.call("predict_cooling", BASE)["cost"]["cache_hit"] is True
+    second = ToolBox.load(store_path=path)
+    checked = second.call("check_physics", {"result_id": rid})
+    assert checked["ok"] is True
+    assert checked["answer"]["result_id"] == rid
+    assert checked["answer"]["tool"] == "predict_cooling"
+    assert checked["answer"]["all_passed"] is True
+
+
+def test_default_store_path(monkeypatch, tmp_path):
+    monkeypatch.setenv("SIM_TOOLS_STORE", str(tmp_path / "chosen.sqlite"))
+    assert default_store_path() == tmp_path / "chosen.sqlite"
+    monkeypatch.setenv("SIM_TOOLS_STORE", "")
+    assert default_store_path() == Path.home() / ".sim-tools-mcp" / "results.sqlite"
 
 
 def test_check_margins_give_the_same_verdicts_as_the_library(toolbox):

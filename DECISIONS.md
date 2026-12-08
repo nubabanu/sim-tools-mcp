@@ -74,9 +74,9 @@ In a stdio MCP server there is a single connected host client and requests arriv
 
 `predict_cooling` and `sweep_parameter` share `_route` in the exact guard order of `cooling-surrogate/service.py`: any point outside `TRAIN_BOX` (`out_of_box`) or any surrogate prediction violating one of the five conservation/monotonicity checks (`within_bounds`, `cools_monotonically`, `coolest_at_face`, `energy_balance`, `ejects_at_cooling_time`) is recomputed by the Crank-Nicolson finite-volume solver (`physics.solve`) and tagged in `source` and `fallback_reason`. In `sweep_parameter`, all fallback points are gathered into a single `params[rows]` batch for one vectorised solver call, cutting the 97-point out-of-box design query to `1.37 s` vs `3.01 s` for solver-only bisection.
 
-### Content-addressed `result_id` and bounded in-memory store
+### Content-addressed `result_id` and a bounded store on disk
 
-Every stored tool call receives a deterministic `r-<16 hex>` digest over `{tool, canonical args, weights_sha256, model_version, library_commit}` in a 4,096-entry LRU `OrderedDict`. Repeated identical calls return in `0.02 ms` without recomputing, and `check_physics` inspects the full `(B, 12, 33)` temperature field and `(B, 12)` heat curve by `result_id` so agents never pay the token cost of echoing large arrays back over MCP.
+Every stored tool call receives a deterministic `r-<16 hex>` digest over `{tool, canonical args, weights_sha256, model_version, library_commit}` in a 4,096-entry LRU `OrderedDict`. Repeated identical calls return in `0.02 ms` without recomputing, and `check_physics` inspects the full `(B, 12, 33)` temperature field and `(B, 12)` heat curve by `result_id` so agents never pay the token cost of echoing large arrays back over MCP. The server copies that LRU to `~/.sim-tools-mcp/results.sqlite` (`SIM_TOOLS_STORE` overrides the path) so a new process can still `check_physics` an id written by the previous one. Rejected: leaving the file out, which made a restart forget every id, and pickle, which would load code from the file. Arrays are stored as `.npy` bytes with `allow_pickle=False`.
 
 ## Measurement
 

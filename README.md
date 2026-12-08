@@ -228,8 +228,8 @@ with cooling-surrogate, and a small version of the whole measurement.
   its last digits. The measurement and the tests set `MKL_NUM_THREADS=1` before torch loads
   (`bench/__init__.py`), so the service is compared as it is configured. Started without that setting
   on such a CPU, it can differ in those digits.
-- The result store lives in the server process. It is lost on restart, and `check_physics` only knows ids
-  from the same process. It keeps the last 4,096 answers.
+- The result store keeps the last 4,096 answers on disk (`~/.sim-tools-mcp/results.sqlite`, or the
+  path in `SIM_TOOLS_STORE`). A new process can `check_physics` an id written by the previous one.
 - The guard checks each input against its own range, as in cooling-surrogate. A combination that is rare
   inside the box is not flagged.
 - The physical limits are those of cooling-surrogate's HTTP service. A wall that loses heat very slowly

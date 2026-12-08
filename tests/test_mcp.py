@@ -5,11 +5,15 @@
 
 from __future__ import annotations
 
+import shutil
+from pathlib import Path
+
 import pytest
 
-from bench import correctness, safety, session
+from bench import correctness, latency, safety, session
 from bench.agent import QUESTIONS, Agent, truth_mould_temp
-from bench.clients import call, connect
+from bench.clients import call, connect, stdio_params
+from sim_tools_mcp.tools import default_store_path
 
 pytestmark = pytest.mark.anyio
 
@@ -90,3 +94,48 @@ async def test_session_runner_records_every_plan():
     assert set(runs) == {"sweep", "points", "solver"}
     assert all(r["within_resolution"] for r in runs.values())
     assert runs["sweep"]["tool_calls"] < runs["points"]["tool_calls"]
+
+
+def test_stdio_params_gives_fresh_isolated_store_by_default():
+    first = stdio_params()
+    second = stdio_params()
+    assert first.env is not None and second.env is not None
+    p1 = Path(first.env["SIM_TOOLS_STORE"])
+    p2 = Path(second.env["SIM_TOOLS_STORE"])
+    try:
+        assert p1 != p2
+        assert p1 != default_store_path()
+        assert p2 != default_store_path()
+    finally:
+        shutil.rmtree(p1.parent, ignore_errors=True)
+        shutil.rmtree(p2.parent, ignore_errors=True)
+
+
+async def test_benchmark_stdio_connections_are_isolated_while_explicit_store_persists(tmp_path):
+    args = {**QUESTIONS[0].fixed, "mould_temp_c": 44.0}
+    async with connect("stdio") as first:
+        r1 = await call(first, "predict_cooling", args)
+    async with connect("stdio") as second:
+        r2 = await call(second, "predict_cooling", args)
+    assert r1.envelope["cost"]["cache_hit"] is False
+    assert r2.envelope["cost"]["cache_hit"] is False
+
+    # Repeated latency benchmark runs must never time cached answers from an earlier run.
+    for _ in range(2):
+        res = await latency.run(fast=1, slow=1, warmup=1)
+        by_name = {row["scenario"]: row for row in res["scenarios"]}
+        assert by_name["predict_cooling, inside the box"]["cache_hits"] == 0
+        assert by_name["run_solver"]["cache_hits"] == 0
+        assert by_name["sweep_parameter, 41 points inside the box"]["cache_hits"] == 0
+        cached = by_name["predict_cooling, same call again (result store)"]
+        assert cached["cache_hits"] == cached["mcp"]["n"]
+
+    # Explicit store_path still persists across stdio server restarts.
+    shared = tmp_path / "shared.sqlite"
+    async with connect("stdio", store_path=shared) as writer:
+        rid = (await call(writer, "predict_cooling", args)).envelope["result_id"]
+    async with connect("stdio", store_path=shared) as reader:
+        checked = await call(reader, "check_physics", {"result_id": rid})
+    assert checked.envelope["ok"] is True
+    assert checked.envelope["answer"]["result_id"] == rid
+    assert checked.envelope["answer"]["all_passed"] is True
