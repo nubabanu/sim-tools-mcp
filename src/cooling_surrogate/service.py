@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """HTTP service for the promoted model, with the solver as fallback.
 
 Every request goes through two guards before the surrogate's answer is returned:
@@ -17,6 +20,7 @@ import threading
 import time
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import torch
@@ -67,7 +71,9 @@ def create_app(bundle_dir: Path | None = None, request_log: Path | None = None) 
     bundle_dir = Path(bundle_dir or os.environ.get("COOLING_BUNDLE", "serving/bundle"))
     log_env = os.environ.get("COOLING_REQUEST_LOG")
     request_log = request_log or (Path(log_env) if log_env else None)
-    torch.set_num_threads(int(os.environ.get("COOLING_TORCH_THREADS", "1")))
+    threads = int(os.environ.get("COOLING_TORCH_THREADS", "1"))
+    # Here too, so that a bad value stops the start rather than the first request.
+    torch.set_num_threads(threads)
 
     info = json.loads((bundle_dir / "bundle.json").read_text())
     net, meta = model.load(bundle_dir / "model")
@@ -78,16 +84,16 @@ def create_app(bundle_dir: Path | None = None, request_log: Path | None = None) 
     app = FastAPI(title="cooling-surrogate", version=info["model_version"])
 
     @app.get("/healthz")
-    def healthz() -> dict:
+    def healthz() -> dict[str, Any]:
         return {"status": "ok", "model_version": info["model_version"]}
 
     @app.get("/v1/model")
-    def model_info() -> dict:
+    def model_info() -> dict[str, Any]:
         box = {name: [float(lo[i]), float(hi[i])] for i, name in enumerate(physics.PARAM_NAMES)}
         return {**info, "training_box": box}
 
     @app.get("/metrics")
-    def metrics() -> dict:
+    def metrics() -> dict[str, int]:
         with lock:
             return dict(counters)
 
@@ -96,6 +102,10 @@ def create_app(bundle_dir: Path | None = None, request_log: Path | None = None) 
         start = time.perf_counter()
         params = req.as_array()
         outside = monitor.out_of_box(params, lo, hi)[0]
+        # torch passes the thread count to MKL for the calling thread only, and requests are answered in
+        # worker threads, where MKL would use every core. A GEMM split over threads can round differently,
+        # so without this the answer could differ from a direct model.predict call in its last digits.
+        torch.set_num_threads(threads)
         pred = model.predict(net, meta, params)
         failed = [name for name, bad in checks.run_all(pred, params).items() if bad[0]]
 
