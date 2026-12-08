@@ -52,7 +52,7 @@ MAX_SWEEP_POINTS = 101
 STORE_SIZE = 4096
 
 # A new process reads this file, so check_physics still knows an id after a restart.
-_STORE_DDL = """
+_STORE_TABLE_DDL = """
 CREATE TABLE IF NOT EXISTS answers (
     result_id TEXT PRIMARY KEY,
     tool TEXT NOT NULL,
@@ -64,6 +64,7 @@ CREATE TABLE IF NOT EXISTS answers (
     seen INTEGER NOT NULL
 )
 """
+_STORE_INDEX_DDL = "CREATE INDEX IF NOT EXISTS answers_seen_idx ON answers (seen)"
 
 
 def default_store_path() -> Path:
@@ -385,44 +386,73 @@ def _array_from_bytes(blob: Any) -> np.ndarray[Any, Any]:
     return cast(np.ndarray[Any, Any], array)
 
 
+def _row_to_stored(row: tuple[Any, ...]) -> Stored:
+    _rid, tool, answer, params, t_cool, field_blob, heat = row
+    return Stored(
+        str(tool),
+        cast(dict[str, Any], json.loads(str(answer))),
+        Outputs(
+            _array_from_bytes(params),
+            _array_from_bytes(t_cool),
+            _array_from_bytes(field_blob),
+            _array_from_bytes(heat),
+        ),
+    )
+
+
 @contextmanager
-def _open_store(path: Path) -> Iterator[sqlite3.Connection]:
-    """One short transaction, then the file is free for the next process to open."""
+def _store_transaction(path: Path) -> Iterator[sqlite3.Connection]:
+    """One short write-locked transaction, then the file is free for the next process to open."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(path, timeout=30.0)
+    db = sqlite3.connect(path, timeout=30.0, isolation_level=None)
     try:
-        db.execute(_STORE_DDL)
-        db.commit()
-        yield db
+        db.execute("PRAGMA busy_timeout = 30000")
+        db.execute("PRAGMA journal_mode = TRUNCATE")
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute(_STORE_TABLE_DDL)
+            db.execute(_STORE_INDEX_DDL)
+            yield db
     finally:
         db.close()
 
 
-def _load_store(path: Path) -> OrderedDict[str, Stored]:
-    loaded: OrderedDict[str, Stored] = OrderedDict()
-    with _open_store(path) as db:
-        rows = db.execute(
-            "SELECT result_id, tool, answer, params, t_cool, field, heat FROM answers ORDER BY seen ASC"
-        ).fetchall()
-    for result_id, tool, answer, params, t_cool, field_blob, heat in rows:
-        loaded[str(result_id)] = Stored(
-            str(tool),
-            cast(dict[str, Any], json.loads(str(answer))),
-            Outputs(
-                _array_from_bytes(params),
-                _array_from_bytes(t_cool),
-                _array_from_bytes(field_blob),
-                _array_from_bytes(heat),
-            ),
+def _next_seen(db: sqlite3.Connection) -> int:
+    row = db.execute("SELECT COALESCE(MAX(seen), 0) FROM answers").fetchone()
+    latest = int(row[0]) if row is not None else 0
+    return max(time.time_ns(), latest + 1)
+
+
+def _prune_db(db: sqlite3.Connection, max_entries: int) -> None:
+    db.execute(
+        """
+        DELETE FROM answers
+        WHERE result_id NOT IN (
+            SELECT result_id FROM answers
+            ORDER BY seen DESC, result_id DESC
+            LIMIT ?
         )
+        """,
+        (max_entries,),
+    )
+
+
+def _load_store(path: Path, max_entries: int) -> OrderedDict[str, Stored]:
+    loaded: OrderedDict[str, Stored] = OrderedDict()
+    with _store_transaction(path) as db:
+        _prune_db(db, max_entries)
+        rows = db.execute(
+            "SELECT result_id, tool, answer, params, t_cool, field, heat FROM answers ORDER BY seen ASC, result_id ASC"
+        ).fetchall()
+    for row in rows:
+        loaded[str(row[0])] = _row_to_stored(row)
     return loaded
 
 
-def _save_stored(path: Path | None, rid: str, item: Stored) -> None:
-    if path is None:
-        return
+def _save_stored(path: Path, rid: str, item: Stored, max_entries: int) -> set[str]:
     payload = json.dumps(item.answer, separators=(",", ":"), allow_nan=False)
-    with _open_store(path) as db:
+    with _store_transaction(path) as db:
+        seen = _next_seen(db)
         db.execute(
             """
             INSERT INTO answers (result_id, tool, answer, params, t_cool, field, heat, seen)
@@ -444,26 +474,30 @@ def _save_stored(path: Path | None, rid: str, item: Stored) -> None:
                 _array_bytes(item.outputs.t_cool),
                 _array_bytes(item.outputs.field),
                 _array_bytes(item.outputs.heat),
-                time.time_ns(),
+                seen,
             ),
         )
-        db.commit()
+        _prune_db(db, max_entries)
+        return {str(row[0]) for row in db.execute("SELECT result_id FROM answers").fetchall()}
 
 
-def _touch_stored(path: Path | None, rid: str) -> None:
-    if path is None:
-        return
-    with _open_store(path) as db:
-        db.execute("UPDATE answers SET seen = ? WHERE result_id = ?", (time.time_ns(), rid))
-        db.commit()
-
-
-def _delete_stored(path: Path | None, result_ids: list[str]) -> None:
-    if path is None or not result_ids:
-        return
-    with _open_store(path) as db:
-        db.executemany("DELETE FROM answers WHERE result_id = ?", [(rid,) for rid in result_ids])
-        db.commit()
+def _fetch_and_touch_stored(path: Path, rid: str, local: Stored | None) -> Stored | None:
+    """Verify `rid` is in SQLite, advance its `seen` order, and load it if missing locally."""
+    with _store_transaction(path) as db:
+        if local is not None:
+            exists = db.execute("SELECT 1 FROM answers WHERE result_id = ?", (rid,)).fetchone()
+            if exists is None:
+                return None
+            db.execute("UPDATE answers SET seen = ? WHERE result_id = ?", (_next_seen(db), rid))
+            return local
+        row = db.execute(
+            "SELECT result_id, tool, answer, params, t_cool, field, heat FROM answers WHERE result_id = ?",
+            (rid,),
+        ).fetchone()
+        if row is None:
+            return None
+        db.execute("UPDATE answers SET seen = ? WHERE result_id = ?", (_next_seen(db), rid))
+        return _row_to_stored(row)
 
 
 @dataclass(frozen=True)
@@ -489,11 +523,17 @@ class ToolBox:
     def __post_init__(self) -> None:
         self.lo, self.hi = np.asarray(self.meta.box_lo), np.asarray(self.meta.box_hi)
         if self.store_path is not None:
-            self._store = _load_store(self.store_path)
-            self._forget_past_cap()
+            self._store = _load_store(self.store_path, self.store_size)
 
     @classmethod
-    def load(cls, bundle_dir: Path = BUNDLE_DIR, int8: bool = False, *, store_path: Path | None = None) -> ToolBox:
+    def load(
+        cls,
+        bundle_dir: Path = BUNDLE_DIR,
+        int8: bool = False,
+        *,
+        store_path: Path | None = None,
+        store_size: int = STORE_SIZE,
+    ) -> ToolBox:
         """Load the promoted model. Refuses weights whose SHA-256 is not the registered one.
 
         `int8` swaps in cooling-surrogate's int8 copy of the same weights, which its gate blocked
@@ -512,7 +552,7 @@ class ToolBox:
         if int8:
             net = model.quantize_int8(net)
             info = {**info, "model_version": info["model_version"] + "-int8", "quantized": True}
-        return cls(net=net, meta=meta, info=info, store_path=store_path)
+        return cls(net=net, meta=meta, info=info, store_path=store_path, store_size=store_size)
 
     def call(self, tool: str, arguments: Any = None) -> dict[str, Any]:
         start = time.perf_counter()
@@ -531,18 +571,13 @@ class ToolBox:
                 raise _invalid(exc, spec.args) from None
             rid = result_id(tool, args, self.info) if spec.stores else None
             with self._lock:
-                stored = self._store.get(rid) if rid is not None else None
-                if stored is not None and rid is not None:
-                    self._store.move_to_end(rid)
-                    _touch_stored(self.store_path, rid)
+                stored = self._lookup_stored(rid) if rid is not None else None
+                if stored is not None:
                     answer, cost.cache_hit = stored.answer, True
                 else:
                     answer, outputs = spec.handler(self, args, cost)
                     if rid is not None and outputs is not None:
-                        item = Stored(tool, answer, outputs)
-                        _save_stored(self.store_path, rid, item)
-                        self._store[rid] = item
-                        self._forget_past_cap()
+                        self._put_stored(rid, Stored(tool, answer, outputs))
             envelope: dict[str, Any] = {"ok": True, "tool": tool, "result_id": rid, "answer": answer}
         except Refusal as refusal:
             envelope = {"ok": False, "tool": tool, "refusal": refusal.as_dict()}
@@ -581,15 +616,38 @@ class ToolBox:
     def box(self) -> dict[str, list[float]]:
         return {name: [float(self.lo[i]), float(self.hi[i])] for i, name in enumerate(physics.PARAM_NAMES)}
 
-    def _forget_past_cap(self) -> None:
-        doomed: list[str] = []
+    def _lookup_stored(self, rid: str) -> Stored | None:
+        if self.store_path is None:
+            item = self._store.get(rid)
+            if item is not None:
+                self._store.move_to_end(rid)
+            return item
+        local = self._store.get(rid)
+        item = _fetch_and_touch_stored(self.store_path, rid, local)
+        if item is None:
+            self._store.pop(rid, None)
+            return None
+        self._store[rid] = item
+        self._store.move_to_end(rid)
         while len(self._store) > self.store_size:
-            old, _ = self._store.popitem(last=False)
-            doomed.append(old)
-        _delete_stored(self.store_path, doomed)
+            self._store.popitem(last=False)
+        return item
+
+    def _put_stored(self, rid: str, item: Stored) -> None:
+        if self.store_path is not None:
+            live = _save_stored(self.store_path, rid, item, self.store_size)
+            for old in [k for k in self._store if k not in live]:
+                del self._store[old]
+            self._store[rid] = item
+            self._store.move_to_end(rid)
+            return
+        self._store[rid] = item
+        self._store.move_to_end(rid)
+        while len(self._store) > self.store_size:
+            self._store.popitem(last=False)
 
     def stored(self, rid: str) -> Stored | None:
-        return self._store.get(rid)
+        return self._lookup_stored(rid)
 
 
 def _describe(tb: ToolBox, _args: DescribeArgs, _cost: Cost) -> tuple[dict[str, Any], None]:
