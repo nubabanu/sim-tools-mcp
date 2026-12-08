@@ -368,7 +368,7 @@ def check_values(out: Outputs) -> dict[str, np.ndarray[Any, Any]]:
     return {
         "within_bounds": np.maximum(below_mould, above_melt),
         "cools_monotonically": np.diff(out.field, axis=1).max(axis=(1, 2)),
-        "coolest_at_face": np.diff(out.field, axis=2).max(axis=(1, 2)),
+        "coolest_at_face": (out.field - out.field[:, :, :1]).max(axis=(1, 2)),
         "energy_balance": residual.max(axis=1),
         "ejects_at_cooling_time": np.abs(out.field[:, -1, 0] - physics.T_EJECT),
     }

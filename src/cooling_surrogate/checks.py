@@ -30,7 +30,10 @@ def cools_monotonically(pred: Prediction, case: physics.Case) -> np.ndarray:
 
 def coolest_at_face(pred: Prediction, case: physics.Case) -> np.ndarray:
     """At every time the temperature falls from the mid-plane towards the mould face."""
-    return np.diff(pred.field, axis=2).max(axis=(1, 2)) > TOL_K
+    # Compare with the mid-plane, not the next cell. A rise of 20 K spread over
+    # the wall is under 1 K between neighbours and would otherwise pass.
+    rise = pred.field - pred.field[:, :, :1]
+    return rise.max(axis=(1, 2)) > TOL_K
 
 
 def energy_balance(pred: Prediction, case: physics.Case) -> np.ndarray:
