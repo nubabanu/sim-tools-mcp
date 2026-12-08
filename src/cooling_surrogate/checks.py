@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Physics checks on a prediction. Each returns a boolean per case: True means the case violates it.
 
 The same checks run in the gate (over a test set) and in the service (on every answer, before it is
@@ -30,7 +33,10 @@ def cools_monotonically(pred: Prediction, case: physics.Case) -> np.ndarray:
 
 def coolest_at_face(pred: Prediction, case: physics.Case) -> np.ndarray:
     """At every time the temperature falls from the mid-plane towards the mould face."""
-    return np.diff(pred.field, axis=2).max(axis=(1, 2)) > TOL_K
+    # Compare each node with the coolest point between it and the mid-plane.
+    # This catches both a slow rise across the wall and a jump after an interior dip.
+    rise = pred.field - np.minimum.accumulate(pred.field, axis=2)
+    return np.asarray(rise.max(axis=(1, 2)) > TOL_K, dtype=bool)
 
 
 def energy_balance(pred: Prediction, case: physics.Case) -> np.ndarray:
@@ -38,7 +44,7 @@ def energy_balance(pred: Prediction, case: physics.Case) -> np.ndarray:
     start = case.half * physics.enthalpy(case.t_melt, case.latent)
     stored = physics.stored_heat(pred.field, case, physics.N_CELLS)
     residual = np.abs(start[:, None] - stored - pred.heat) / physics.removable_heat(case)[:, None]
-    return residual.max(axis=1) > TOL_ENERGY
+    return np.asarray(residual.max(axis=1) > TOL_ENERGY, dtype=bool)
 
 
 def ejects_at_cooling_time(pred: Prediction, case: physics.Case) -> np.ndarray:

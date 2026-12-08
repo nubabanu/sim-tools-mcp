@@ -1,9 +1,13 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Zuhal Karadavut
+
 """Per-case errors against the solver, and the intervals reported around them."""
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
-from scipy.stats import norm
 
 from . import physics
 from .data import Split
@@ -23,33 +27,30 @@ def errors(pred: Prediction, truth: Split) -> dict[str, np.ndarray]:
 
 
 def p95(values: np.ndarray, axis: int | None = None) -> np.ndarray:
-    return np.percentile(values, 95, axis=axis)
+    return np.asarray(np.percentile(values, 95, axis=axis))
 
 
-def bootstrap(values: np.ndarray, stat: str, n_boot: int, seed: int, level: float = 0.95) -> dict:
+def bootstrap(values: np.ndarray, stat: str, n_boot: int, seed: int, level: float = 0.95) -> dict[str, float]:
     """Point estimate and percentile-bootstrap interval of the mean or the 95th percentile."""
-    fn = {"mean": np.mean, "p95": p95}[stat]
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(values), size=(n_boot, len(values)))
-    boots = fn(values[idx], axis=1)
+    if stat == "mean":
+        boots = np.mean(values[idx], axis=1)
+        point = float(np.mean(values))
+    elif stat == "p95":
+        boots = p95(values[idx], axis=1)
+        point = float(p95(values))
+    else:
+        raise ValueError(f"unknown bootstrap statistic {stat!r}")
     alpha = (1.0 - level) / 2.0
     return {
-        "value": float(fn(values)),
+        "value": point,
         "low": float(np.quantile(boots, alpha)),
         "high": float(np.quantile(boots, 1.0 - alpha)),
     }
 
 
-def wilson(failures: int, n: int, level: float = 0.95) -> dict:
-    """Wilson score interval for a rate (here: the share of cases that violate a check)."""
-    z = norm.ppf(1.0 - (1.0 - level) / 2.0)
-    p = failures / n
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
-    return {"value": p, "low": float(max(0.0, centre - half)), "high": float(min(1.0, centre + half)), "n": n}
-
-
-def summarise(errs: dict[str, np.ndarray], n_boot: int, seed: int) -> dict:
+def summarise(errs: dict[str, np.ndarray], n_boot: int, seed: int) -> dict[str, Any]:
     return {
         "n": len(errs["t_cool_rel_error"]),
         "t_cool_rel_error_mean": bootstrap(errs["t_cool_rel_error"], "mean", n_boot, seed),

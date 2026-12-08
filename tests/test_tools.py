@@ -304,3 +304,27 @@ def test_safety_outcome_flags_surrogate_numbers_in_compare_answers():
     out_with_solver = _outcome(leaked_with_solver_source)
     assert out_with_solver["sources"].get("surrogate", 0) == 1
     assert out_with_solver["kind"] == "mixed"
+
+
+def test_coolest_at_face_catches_rises_above_and_below_midplane():
+    from cooling_surrogate import checks, model, physics
+    from sim_tools_mcp.tools import Outputs, check_values
+
+    n_t = len(physics.FRACTIONS)
+    n_x = model.N_NODES
+    params = np.array([[230.0, 50.0, 3.0, 0.1, 1000.0, 100.0]], dtype=np.float64)
+    case = physics.Case.from_params(params)
+    gradual = np.linspace(100.0, 120.0, n_x, dtype=np.float64)
+    dip_then_rise = np.full(n_x, 50.0, dtype=np.float64)
+    dip_then_rise[0] = 100.0
+    dip_then_rise[-1] = 60.0
+
+    for profile, expected_rise in ((gradual, 20.0), (dip_then_rise, 10.0)):
+        field = np.broadcast_to(profile, (1, n_t, n_x)).copy()
+        t_cool = np.array([10.0], dtype=np.float64)
+        heat = np.zeros((1, n_t), dtype=np.float64)
+        pred = model.Prediction(t_cool=t_cool, field=field, heat=heat)
+        out = Outputs(params=params, t_cool=t_cool, field=field, heat=heat)
+        assert bool(checks.coolest_at_face(pred, case)[0]) is True
+        vals = check_values(out)
+        assert float(vals["coolest_at_face"][0]) == pytest.approx(expected_rise, abs=1e-9)

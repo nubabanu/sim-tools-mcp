@@ -1,18 +1,19 @@
 {
   "note": "Unchanged copy of part of cooling-surrogate by Zuhal Karadavut, MIT licence (LICENSE in this folder). Copied byte for byte from the commit below; tests/test_vendored.py checks the hashes and CI compares the files with a fresh clone of that commit. The model in src/sim_tools_mcp/model_v1 is version 1 (alias production) of that repository's full run, exported to serving/bundle by its pipeline.",
   "source": "https://github.com/zuhalsicim/cooling-surrogate",
-  "commit": "58b7397387e59713452d75d85f2714ef157b1e4d",
+  "commit": "2ef887b3ee8651490c9fa58c77c238163ccfe68c",
   "path": "cooling_surrogate/",
   "files_sha256": {
     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "checks.py": "839ee8fab30a3276902b44d25f3f939d8c20838914dd4f411062f55d1f3fe749",
+    "checks.py": "348fee20a859987c331789fe6a7296ae7ab761f942039e0aa32c1ed26d3db4da",
     "data.py": "47d377dee12243548ceb04675d3e4fb207a789e8b8589ece4217576f6df33119",
-    "metrics.py": "824426ca41b2d9d388f9382871f509c7a71d7e59452a509deb4ea410a5b06371",
-    "model.py": "019535e892b80645d1a6fa58ca734b6c38056cd4ca9b56b64d381368e01d4ad1",
-    "monitor.py": "4abfa9c67d5ef0a0e4e28a1a3f4b661969084bec5f3a35e8e8dbe47c44f06112",
+    "metrics.py": "8fbdecbf75d1b76fb4136b34a74f62e012d30f838310f84ca10f811b790a4b61",
+    "model.py": "c5ebd61276ab0fa9e20d8c7cf2049df848847ff13b0b6479891978c3b69440b9",
+    "monitor.py": "5da22f34352cc5b798ec406b3f9e8a9fed4e9646b4b27123ab795b30db89058f",
     "physics.py": "7e8babab4e57b8b24f4c28a483372d92610eed2bf82da54995b670b1ca714893",
-    "service.py": "4b0135a4a078d8eca837f03862f1fa22b00616537f50345b4a122c09289063b2",
-    "LICENSE": "83cdb65776e8d86f3fdafbdd779ba6a6f51e81d20118f9f2a7b035f0d6692d29"
+    "service.py": "9b9c9e74db5e017cd0f70a9abaab6c1e10cd8089a33a8deaaa3eee14aa9f105b",
+    "LICENSE": "83cdb65776e8d86f3fdafbdd779ba6a6f51e81d20118f9f2a7b035f0d6692d29",
+    "rates.py": "6c568156f356a70c467a73188970ee9d2dc05d4ff640def8240cb7989abe0d59"
   },
   "model_files_sha256": {
     "bundle.json": "95d37244ec87d00ec1a276bef07dedfb450142b6cbe8706c9a974f403af803fb",
