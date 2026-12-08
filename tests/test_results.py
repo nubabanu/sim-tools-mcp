@@ -30,11 +30,7 @@ def test_committed_results_meet_the_bar():
 
 def test_surrogate_refusal_count_matches_the_committed_log():
     safety = load(ROOT / "results")["safety"]
-    bad_calls = (
-        safety["battery"]["calls"]
-        + safety["fuzz"]["expected"]["refuse"]
-        + safety["fuzz"]["expected"]["solver"]
-    )
+    bad_calls = safety["battery"]["calls"] + safety["fuzz"]["expected"]["refuse"] + safety["fuzz"]["expected"]["solver"]
     silent = safety["battery"]["silent_surrogate_answers"] + safety["fuzz"]["silent_surrogate_answers"]
     assert bad_calls == 694
     assert silent == 0
