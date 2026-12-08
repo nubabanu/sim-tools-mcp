@@ -8,7 +8,7 @@ version = "1.0.2"
 description = "MCP tools that let an AI agent run and query a verified cooling simulation and its surrogate safely."
 readme = "README.md"
 requires-python = ">=3.12"
-license = "MIT"
+license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Zuhal Karadavut" }]
 keywords = ["mcp", "model-context-protocol", "ai-agents", "physics-simulation", "surrogate-model", "safety"]

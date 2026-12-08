@@ -3,7 +3,7 @@
 [![PyPI](https://img.shields.io/pypi/v/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
 [![Python 3.12+](https://img.shields.io/pypi/pyversions/sim-tools-mcp.svg)](https://pypi.org/project/sim-tools-mcp/)
 [![ci](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/zuhalsicim/sim-tools-mcp/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 **PyPI:** [pypi.org/project/sim-tools-mcp](https://pypi.org/project/sim-tools-mcp/) · **Solver & surrogate:** [cooling-surrogate](https://zuhalsicimkaradavut.com/projects/cooling-surrogate/) · **Portfolio & proof:** [zuhalsicimkaradavut.com](https://zuhalsicimkaradavut.com) · **Author:** [Zuhal Karadavut (Zuhal Sicim · @zuhalsicim)](https://zuhalsicimkaradavut.com)
 
@@ -179,7 +179,7 @@ I wrote the server on the SDK's low-level `Server`, not the decorator layer. Tha
 sees are exactly the ones in `tools.py`, and a bad argument comes back as a refusal the agent can read,
 not as a protocol error. All tools are marked read-only and idempotent.
 
-`src/cooling_surrogate` is an unchanged copy of eight files of cooling-surrogate at commit `58b7397` (MIT
+`src/cooling_surrogate` is an unchanged copy of eight files of cooling-surrogate at commit `0521ba77f285` (Apache 2.0
 licence, copied with it). It is copied, not installed, because that repository is not packaged for pip.
 `UPSTREAM.json` holds the SHA-256 of every file, a test checks them, and CI compares them with a fresh
 clone of that commit. The model in `src/sim_tools_mcp/model_v1` is version 1 of cooling-surrogate's full
@@ -243,7 +243,7 @@ with cooling-surrogate, and a small version of the whole measurement.
 
 </details>
 
-MIT licence.
+Apache 2.0 licence.
 
 Listed on [Glama MCP](https://glama.ai/mcp/servers/zuhalsicim/sim-tools-mcp) (tool listing and online MCP Inspector).
 
