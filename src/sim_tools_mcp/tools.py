@@ -15,22 +15,26 @@ surrogate evaluations, whether the answer came from the result store).
 The physics, the surrogate and the checks are cooling-surrogate's code, unchanged (src/cooling_surrogate).
 What this module adds is the part an agent needs: typed inputs with units and limits, refusals that say
 what was wrong and what to do instead, the solver as automatic fallback outside the training box or
-when an answer fails a physics check, and a store of results so that a repeated call costs nothing and
-a result can be checked later by its id.
+when an answer fails a physics check, and a store of the last 4,096 results so that a repeated call
+costs nothing and a later process can check a result by its id.
 """
 
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import math
+import os
+import sqlite3
 import threading
 import time
 from collections import OrderedDict
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import numpy as np
 import torch
@@ -46,6 +50,28 @@ LIBRARY = {
 BUNDLE_DIR = Path(__file__).parent / "model_v1"
 MAX_SWEEP_POINTS = 101
 STORE_SIZE = 4096
+
+# A new process reads this file, so check_physics still knows an id after a restart.
+_STORE_DDL = """
+CREATE TABLE IF NOT EXISTS answers (
+    result_id TEXT PRIMARY KEY,
+    tool TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    params BLOB NOT NULL,
+    t_cool BLOB NOT NULL,
+    field BLOB NOT NULL,
+    heat BLOB NOT NULL,
+    seen INTEGER NOT NULL
+)
+"""
+
+
+def default_store_path() -> Path:
+    """File the server reopens so a new process can check_physics an earlier id."""
+    chosen = os.environ.get("SIM_TOOLS_STORE")
+    if chosen:
+        return Path(chosen)
+    return Path.home() / ".sim-tools-mcp" / "results.sqlite"
 
 
 @dataclass(frozen=True)
@@ -347,6 +373,99 @@ def check_values(out: Outputs) -> dict[str, np.ndarray[Any, Any]]:
     }
 
 
+def _array_bytes(array: np.ndarray[Any, Any]) -> bytes:
+    buf = io.BytesIO()
+    # allow_pickle is off: a replaced store file must not be able to run code when it is loaded.
+    np.save(buf, np.ascontiguousarray(array), allow_pickle=False)
+    return buf.getvalue()
+
+
+def _array_from_bytes(blob: Any) -> np.ndarray[Any, Any]:
+    array = np.load(io.BytesIO(bytes(blob)), allow_pickle=False)
+    return cast(np.ndarray[Any, Any], array)
+
+
+@contextmanager
+def _open_store(path: Path) -> Iterator[sqlite3.Connection]:
+    """One short transaction, then the file is free for the next process to open."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(path, timeout=30.0)
+    try:
+        db.execute(_STORE_DDL)
+        db.commit()
+        yield db
+    finally:
+        db.close()
+
+
+def _load_store(path: Path) -> OrderedDict[str, Stored]:
+    loaded: OrderedDict[str, Stored] = OrderedDict()
+    with _open_store(path) as db:
+        rows = db.execute(
+            "SELECT result_id, tool, answer, params, t_cool, field, heat FROM answers ORDER BY seen ASC"
+        ).fetchall()
+    for result_id, tool, answer, params, t_cool, field_blob, heat in rows:
+        loaded[str(result_id)] = Stored(
+            str(tool),
+            cast(dict[str, Any], json.loads(str(answer))),
+            Outputs(
+                _array_from_bytes(params),
+                _array_from_bytes(t_cool),
+                _array_from_bytes(field_blob),
+                _array_from_bytes(heat),
+            ),
+        )
+    return loaded
+
+
+def _save_stored(path: Path | None, rid: str, item: Stored) -> None:
+    if path is None:
+        return
+    payload = json.dumps(item.answer, separators=(",", ":"), allow_nan=False)
+    with _open_store(path) as db:
+        db.execute(
+            """
+            INSERT INTO answers (result_id, tool, answer, params, t_cool, field, heat, seen)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(result_id) DO UPDATE SET
+                tool = excluded.tool,
+                answer = excluded.answer,
+                params = excluded.params,
+                t_cool = excluded.t_cool,
+                field = excluded.field,
+                heat = excluded.heat,
+                seen = excluded.seen
+            """,
+            (
+                rid,
+                item.tool,
+                payload,
+                _array_bytes(item.outputs.params),
+                _array_bytes(item.outputs.t_cool),
+                _array_bytes(item.outputs.field),
+                _array_bytes(item.outputs.heat),
+                time.time_ns(),
+            ),
+        )
+        db.commit()
+
+
+def _touch_stored(path: Path | None, rid: str) -> None:
+    if path is None:
+        return
+    with _open_store(path) as db:
+        db.execute("UPDATE answers SET seen = ? WHERE result_id = ?", (time.time_ns(), rid))
+        db.commit()
+
+
+def _delete_stored(path: Path | None, result_ids: list[str]) -> None:
+    if path is None or not result_ids:
+        return
+    with _open_store(path) as db:
+        db.executemany("DELETE FROM answers WHERE result_id = ?", [(rid,) for rid in result_ids])
+        db.commit()
+
+
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
@@ -362,19 +481,24 @@ class ToolBox:
     net: Any
     meta: model.ModelMeta
     info: dict[str, Any]
+    store_path: Path | None = None
     store_size: int = STORE_SIZE
     _store: OrderedDict[str, Stored] = field(default_factory=OrderedDict, repr=False)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def __post_init__(self) -> None:
         self.lo, self.hi = np.asarray(self.meta.box_lo), np.asarray(self.meta.box_hi)
+        if self.store_path is not None:
+            self._store = _load_store(self.store_path)
+            self._forget_past_cap()
 
     @classmethod
-    def load(cls, bundle_dir: Path = BUNDLE_DIR, int8: bool = False) -> ToolBox:
+    def load(cls, bundle_dir: Path = BUNDLE_DIR, int8: bool = False, *, store_path: Path | None = None) -> ToolBox:
         """Load the promoted model. Refuses weights whose SHA-256 is not the registered one.
 
         `int8` swaps in cooling-surrogate's int8 copy of the same weights, which its gate blocked
         for breaking physics; it exists here only to test that the guard catches such answers.
+        `store_path` keeps the result store in that file so a later process can check its ids.
         """
         torch.set_num_threads(1)
         info = json.loads((bundle_dir / "bundle.json").read_text(encoding="utf-8"))
@@ -388,7 +512,7 @@ class ToolBox:
         if int8:
             net = model.quantize_int8(net)
             info = {**info, "model_version": info["model_version"] + "-int8", "quantized": True}
-        return cls(net=net, meta=meta, info=info)
+        return cls(net=net, meta=meta, info=info, store_path=store_path)
 
     def call(self, tool: str, arguments: Any = None) -> dict[str, Any]:
         start = time.perf_counter()
@@ -410,13 +534,15 @@ class ToolBox:
                 stored = self._store.get(rid) if rid is not None else None
                 if stored is not None and rid is not None:
                     self._store.move_to_end(rid)
+                    _touch_stored(self.store_path, rid)
                     answer, cost.cache_hit = stored.answer, True
                 else:
                     answer, outputs = spec.handler(self, args, cost)
                     if rid is not None and outputs is not None:
-                        self._store[rid] = Stored(tool, answer, outputs)
-                        while len(self._store) > self.store_size:
-                            self._store.popitem(last=False)
+                        item = Stored(tool, answer, outputs)
+                        _save_stored(self.store_path, rid, item)
+                        self._store[rid] = item
+                        self._forget_past_cap()
             envelope: dict[str, Any] = {"ok": True, "tool": tool, "result_id": rid, "answer": answer}
         except Refusal as refusal:
             envelope = {"ok": False, "tool": tool, "refusal": refusal.as_dict()}
@@ -454,6 +580,13 @@ class ToolBox:
 
     def box(self) -> dict[str, list[float]]:
         return {name: [float(self.lo[i]), float(self.hi[i])] for i, name in enumerate(physics.PARAM_NAMES)}
+
+    def _forget_past_cap(self) -> None:
+        doomed: list[str] = []
+        while len(self._store) > self.store_size:
+            old, _ = self._store.popitem(last=False)
+            doomed.append(old)
+        _delete_stored(self.store_path, doomed)
 
     def stored(self, rid: str) -> Stored | None:
         return self._store.get(rid)
@@ -617,7 +750,7 @@ def _check(tb: ToolBox, args: CheckArgs, _cost: Cost) -> tuple[dict[str, Any], N
         raise Refusal(
             "unknown_result_id",
             f"no stored answer with result_id {args.result_id}",
-            "Results live in this server process only; call the tool that made it again to get a fresh id.",
+            f"The store keeps the last {STORE_SIZE:,} answers; call the tool that made it again to get a fresh id.",
         )
     values = check_values(stored.outputs)
     report = {}

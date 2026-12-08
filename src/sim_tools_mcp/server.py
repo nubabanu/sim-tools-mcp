@@ -31,7 +31,7 @@ from mcp.types import (
 )
 from pydantic import BaseModel
 
-from .tools import TOOLS, ToolBox
+from .tools import TOOLS, ToolBox, default_store_path
 
 VERSION = "1.0.0"
 
@@ -159,5 +159,5 @@ def main(argv: list[str] | None = None) -> None:
         help="serve cooling-surrogate's int8 copy of the model, which its gate blocked; only to test the guard",
     )
     args = parser.parse_args(argv)
-    server = build_server(ToolBox.load(int8=args.int8_for_testing))
+    server = build_server(ToolBox.load(int8=args.int8_for_testing, store_path=default_store_path()))
     anyio.run(_serve_stdio, server)

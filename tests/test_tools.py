@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 import shutil
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -16,7 +17,16 @@ import pytest
 from bench.cases import BASE, PHYSICS_CHECK_CASE, fixed_cases
 from cooling_surrogate import checks, model, physics
 from sim_tools_mcp.server import tool_definitions
-from sim_tools_mcp.tools import BUNDLE_DIR, CHECK_LIMITS, PARAMS, TOOLS, Outputs, ToolBox, check_values
+from sim_tools_mcp.tools import (
+    BUNDLE_DIR,
+    CHECK_LIMITS,
+    PARAMS,
+    TOOLS,
+    Outputs,
+    ToolBox,
+    check_values,
+    default_store_path,
+)
 
 
 def test_every_input_in_every_schema_has_unit_range_and_box():
@@ -97,12 +107,36 @@ def test_result_ids_depend_on_arguments_and_model():
     assert a != tb8.call("predict_cooling", BASE)["result_id"]
 
 
-def test_store_is_bounded_and_forgets_oldest():
-    tb = ToolBox.load()
+def test_store_is_bounded_and_forgets_oldest(tmp_path):
+    path = tmp_path / "results.sqlite"
+    tb = ToolBox.load(store_path=path)
     tb.store_size = 3
     ids = [tb.call("predict_cooling", {**BASE, "mould_temp_c": 30.0 + i})["result_id"] for i in range(5)]
     assert list(tb._store) == ids[2:]
     assert tb.call("check_physics", {"result_id": ids[0]})["refusal"]["code"] == "unknown_result_id"
+    again = ToolBox.load(store_path=path)
+    assert list(again._store) == ids[2:]
+    assert again.call("check_physics", {"result_id": ids[0]})["refusal"]["code"] == "unknown_result_id"
+
+
+def test_second_store_from_the_same_path_checks_the_written_id(tmp_path):
+    path = tmp_path / "results.sqlite"
+    first = ToolBox.load(store_path=path)
+    rid = first.call("predict_cooling", BASE)["result_id"]
+    assert first.call("predict_cooling", BASE)["cost"]["cache_hit"] is True
+    second = ToolBox.load(store_path=path)
+    checked = second.call("check_physics", {"result_id": rid})
+    assert checked["ok"] is True
+    assert checked["answer"]["result_id"] == rid
+    assert checked["answer"]["tool"] == "predict_cooling"
+    assert checked["answer"]["all_passed"] is True
+
+
+def test_default_store_path(monkeypatch, tmp_path):
+    monkeypatch.setenv("SIM_TOOLS_STORE", str(tmp_path / "chosen.sqlite"))
+    assert default_store_path() == tmp_path / "chosen.sqlite"
+    monkeypatch.setenv("SIM_TOOLS_STORE", "")
+    assert default_store_path() == Path.home() / ".sim-tools-mcp" / "results.sqlite"
 
 
 def test_check_margins_give_the_same_verdicts_as_the_library(toolbox):
