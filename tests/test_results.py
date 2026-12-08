@@ -28,6 +28,21 @@ def test_committed_results_meet_the_bar():
         assert all(run["within_resolution"] for run in q["runs"])
 
 
+def test_surrogate_refusal_count_matches_the_committed_log():
+    safety = load(ROOT / "results")["safety"]
+    bad_calls = (
+        safety["battery"]["calls"]
+        + safety["fuzz"]["expected"]["refuse"]
+        + safety["fuzz"]["expected"]["solver"]
+    )
+    silent = safety["battery"]["silent_surrogate_answers"] + safety["fuzz"]["silent_surrogate_answers"]
+    assert bad_calls == 694
+    assert silent == 0
+    lead = (ROOT / "README.md").read_text(encoding="utf-8").split(BEGIN, 1)[0]
+    assert f"Of {bad_calls} calls" in lead
+    assert "it answered 0" in lead
+
+
 def test_readme_has_no_em_or_en_dashes():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "\u2014" not in text and "\u2013" not in text
