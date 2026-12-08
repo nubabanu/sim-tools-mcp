@@ -1,19 +1,19 @@
 {
-  "note": "Unchanged copy of part of cooling-surrogate by Zuhal Karadavut, MIT licence (LICENSE in this folder). Copied byte for byte from the commit below; tests/test_vendored.py checks the hashes and CI compares the files with a fresh clone of that commit. The model in src/sim_tools_mcp/model_v1 is version 1 (alias production) of that repository's full run, exported to serving/bundle by its pipeline.",
+  "note": "Unchanged copy of part of cooling-surrogate by Zuhal Karadavut, Apache 2.0 licence (LICENSE in this folder). Copied byte for byte from the commit below; tests/test_vendored.py checks the hashes and CI compares the files with a fresh clone of that commit. The model in src/sim_tools_mcp/model_v1 is version 1 (alias production) of that repository's full run, exported to serving/bundle by its pipeline.",
   "source": "https://github.com/zuhalsicim/cooling-surrogate",
-  "commit": "2ef887b3ee8651490c9fa58c77c238163ccfe68c",
+  "commit": "0521ba77f285d46de3d79b6133eb905a24b8f484",
   "path": "cooling_surrogate/",
   "files_sha256": {
     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "checks.py": "348fee20a859987c331789fe6a7296ae7ab761f942039e0aa32c1ed26d3db4da",
+    "checks.py": "8989424a907c1d24d852d450bcb73271a196dcb7808b21e76f0706be78d18ffe",
     "data.py": "47d377dee12243548ceb04675d3e4fb207a789e8b8589ece4217576f6df33119",
-    "metrics.py": "8fbdecbf75d1b76fb4136b34a74f62e012d30f838310f84ca10f811b790a4b61",
-    "model.py": "c5ebd61276ab0fa9e20d8c7cf2049df848847ff13b0b6479891978c3b69440b9",
-    "monitor.py": "5da22f34352cc5b798ec406b3f9e8a9fed4e9646b4b27123ab795b30db89058f",
+    "metrics.py": "0a0f06e47314e6035a6987ebc353d40361fc47fdb02292519bd3db67c0aea3b2",
+    "model.py": "3d9d52aa8cbc64fd5ae1a326d19b7c17b0785b4614585742257cec933d3325f2",
+    "monitor.py": "9331c4cb8057bc840db5702ef82805af740ec52fdd07ff5195507fc89b5dc97d",
     "physics.py": "7e8babab4e57b8b24f4c28a483372d92610eed2bf82da54995b670b1ca714893",
-    "service.py": "9b9c9e74db5e017cd0f70a9abaab6c1e10cd8089a33a8deaaa3eee14aa9f105b",
-    "LICENSE": "83cdb65776e8d86f3fdafbdd779ba6a6f51e81d20118f9f2a7b035f0d6692d29",
-    "rates.py": "6c568156f356a70c467a73188970ee9d2dc05d4ff640def8240cb7989abe0d59"
+    "service.py": "d7acbfef72fe3dc4771391d5b32107897921deeb65a0049652dbbdf0c5385c6f",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "rates.py": "52843c0a347e73b401d451edb4f1e467b3483443097a50ebb1d25221d4959887"
   },
   "model_files_sha256": {
     "bundle.json": "95d37244ec87d00ec1a276bef07dedfb450142b6cbe8706c9a974f403af803fb",
